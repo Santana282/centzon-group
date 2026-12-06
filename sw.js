@@ -1,7 +1,8 @@
-const CACHE_NAME = 'centzon-group-v5';
+const CACHE_NAME = 'centzon-group-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './offline.html',
   './assets/css/style.css',
   './assets/js/main.js',
   './manifest.json'
@@ -30,12 +31,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isCode =
-    request.mode === 'navigate' ||
-    ['document', 'style', 'script', 'manifest'].includes(request.destination);
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match('./offline.html')))
+    );
+    return;
+  }
 
-  if (isCode) {
-    // Network-First: siempre entrega la versión más reciente en línea
+  if (['style', 'script', 'manifest'].includes(request.destination)) {
     event.respondWith(
       fetch(request)
         .then((res) => {
@@ -50,7 +61,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-First solo para recursos estáticos locales (imágenes)
   if (request.destination === 'image') {
     event.respondWith(
       caches.match(request).then((cached) => {
