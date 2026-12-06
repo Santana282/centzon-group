@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CENTZON GROUP — SISTEMA DE DISEÑO EDITORIAL & ARQUITECTURA FRONTEND (v6)
+   CENTZON GROUP — SISTEMA DE DISEÑO EDITORIAL & ARQUITECTURA FRONTEND (v6.1)
    Núcleo Oficial: #101010 | #D71920 | #777777 | #D9D9D9 | #F5F5F5
    Acentos Funcionales por Disciplina:
      - Montañismo / Topografía: #16794C (Alpine Emerald)
@@ -17,6 +17,7 @@
   --white: #F5F5F5;
   --silver: #D9D9D9;
   --slate: #777777;
+  --slate-light: #9E9E9E;
   --slate-dark: #4A4A4A;
 
   --brand-red: #D71920;
@@ -320,7 +321,7 @@ button {
   font-weight: 700;
 }
 
-/* ---------- PORTADA EDITORIAL DIVIDIDA (REF 1) ---------- */
+/* ---------- PORTADA EDITORIAL DIVIDIDA ---------- */
 .hero-editorial {
   min-height: 100vh;
   padding-top: var(--header-h);
@@ -339,7 +340,6 @@ button {
   border-right: 1px solid var(--line-dark);
 }
 
-/* Franja cromática editorial lateral (identidad + 3 disciplinas) */
 .hero-left::before {
   content: "";
   position: absolute;
@@ -469,7 +469,7 @@ button {
 
 .hero-footer span {
   display: block;
-  color: var(--slate);
+  color: var(--slate-light);
   font-size: 0.65rem;
   margin-bottom: 2px;
 }
@@ -544,7 +544,7 @@ button {
   font-weight: 700;
 }
 
-/* ---------- BANDA EDITORIAL CLARA (CONTRASTE Y COLOR) ---------- */
+/* ---------- BANDAS EDITORIALES ---------- */
 .band-paper {
   background: var(--paper-100);
   color: var(--ink-950);
@@ -627,7 +627,7 @@ button {
   font-size: 0.96rem;
 }
 
-/* ---------- 6 MÓDULOS FOTOGRÁFICOS (REF 2 — ESTILO EDITORIAL BEHANCE) ---------- */
+/* ---------- 6 MÓDULOS FOTOGRÁFICOS ---------- */
 .modules-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -707,7 +707,7 @@ button {
 }
 
 .module-title span {
-  color: var(--brand-red);
+  color: var(--brand-red-on-light);
   font-family: var(--font-mono);
   margin-right: 6px;
 }
@@ -724,7 +724,7 @@ button {
   color: var(--brand-red);
 }
 
-/* ---------- 01 PRESENTACIÓN & 02 ORIGEN (LAYOUT ASIMÉTRICO SIN TARJETAS GENÉRICAS) ---------- */
+/* ---------- 01 PRESENTACIÓN & 02 ORIGEN ---------- */
 .manifesto-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
@@ -760,7 +760,7 @@ button {
   margin-bottom: 6px;
 }
 
-.pillar--red strong::before { content: "01 / "; color: var(--brand-red); font-family: var(--font-mono); font-size: 0.85rem; }
+.pillar--red strong::before { content: "01 / "; color: var(--brand-red-on-dark); font-family: var(--font-mono); font-size: 0.85rem; }
 .pillar--alpine strong::before { content: "02 / "; color: var(--alpine-bright); font-family: var(--font-mono); font-size: 0.85rem; }
 .pillar--ochre strong::before { content: "03 / "; color: var(--ochre-bright); font-family: var(--font-mono); font-size: 0.85rem; }
 
@@ -806,7 +806,8 @@ button {
 .origin-note {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--slate);
+  color: var(--slate-light);
+  line-height: 1.55;
 }
 
 /* ---------- 03 INSIGNIA & SPECIMEN DE MARCA ---------- */
@@ -1072,6 +1073,8 @@ button {
 .elevation-chart-head {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #6EE7B7;
@@ -1216,7 +1219,7 @@ button {
   border-top: 1px solid var(--line-dark);
 }
 
-/* ---------- 05 EQUIPAMIENTO (MATRIZ ARQUITECTÓNICA SIN CAJAS REDONDEADAS) ---------- */
+/* ---------- 05 EQUIPAMIENTO (MATRIZ EDITORIAL) ---------- */
 .spec-matrix {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1227,6 +1230,9 @@ button {
 .spec-col {
   padding: 36px 28px;
   border-right: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .spec-col:last-child {
@@ -1242,7 +1248,11 @@ button {
   margin: 10px 0 18px;
 }
 
-/* ---------- INTEGRANTES FUNDADORES (EN BANDA EDITORIAL CLARA) ---------- */
+.spec-cta {
+  margin-top: 22px;
+}
+
+/* ---------- INTEGRANTES FUNDADORES ---------- */
 .founders-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1298,7 +1308,7 @@ button {
 }
 
 .founder-id {
-  color: var(--brand-red);
+  color: var(--brand-red-on-light);
   font-weight: 700;
 }
 
@@ -1341,7 +1351,7 @@ button {
 }
 
 .founder-contact a:hover {
-  color: var(--brand-red);
+  color: var(--brand-red-on-light);
 }
 
 .founder-contact.is-hidden {
@@ -1375,10 +1385,10 @@ button {
 }
 
 .privacy-toggle:hover {
-  color: var(--brand-red);
+  color: var(--brand-red-on-light);
 }
 
-/* ---------- 06 RECLUTAMIENTO (CTA DE IMPACTO) ---------- */
+/* ---------- 06 RECLUTAMIENTO ---------- */
 .recruit-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -1482,8 +1492,9 @@ button {
   color: var(--silver);
 }
 
-.footer-links a:hover {
-  color: var(--brand-red);
+.footer-links a:hover,
+.footer-links button:hover {
+  color: var(--brand-red-on-dark);
 }
 
 .footer-bottom {
@@ -1497,7 +1508,7 @@ button {
   color: var(--silver);
 }
 
-/* ---------- MODAL TIENDA CAZ & TRANSFERENCIAS ---------- */
+/* ---------- MODAL TIENDA CAZ & TRANSFERENCIAS (v6.1) ---------- */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1599,10 +1610,36 @@ button {
   transform: scale(1.04);
 }
 
+.product-img-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  background: linear-gradient(135deg, #161616 0%, #0E0E0E 100%);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+  text-align: center;
+}
+
+.product-img-fallback strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+
 .product-cat {
   position: absolute;
   top: 10px;
   left: 10px;
+  z-index: 2;
   background: var(--ink-950);
   border-left: 3px solid var(--brand-red);
   color: var(--white);
@@ -1674,11 +1711,77 @@ button {
   border: 1px solid var(--line-dark-strong);
 }
 
+/* Guía de 3 pasos de transferencia */
+.transfer-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.transfer-steps li {
+  background: var(--ink-950);
+  border: 1px solid var(--line-dark);
+  border-top: 2px solid var(--brand-red);
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  color: var(--silver);
+}
+
+.transfer-steps li:nth-child(2) {
+  border-top-color: var(--alpine-bright);
+}
+
+.transfer-steps li:nth-child(3) {
+  border-top-color: var(--ochre-bright);
+}
+
+.transfer-steps li span {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand-red-on-dark);
+  margin-right: 6px;
+}
+
+.transfer-steps li:nth-child(2) span { color: var(--alpine-bright); }
+.transfer-steps li:nth-child(3) span { color: var(--ochre-bright); }
+
+.transfer-steps li strong {
+  color: var(--white);
+}
+
 .checkout-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: 1fr 1.12fr;
   gap: 28px;
-  margin-top: 18px;
+}
+
+.cart-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cart-head-row .sub-heading {
+  margin-bottom: 0;
+}
+
+.text-action-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FCA5A5;
+  text-decoration: underline;
+}
+
+.text-action-btn:hover {
+  color: var(--white);
 }
 
 .cart-list {
@@ -1726,11 +1829,26 @@ button {
   margin-left: 6px;
 }
 
+.order-field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.field-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
 .order-inputs {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin: 14px 0 8px;
+  margin-top: 12px;
 }
 
 .text-input {
@@ -1744,11 +1862,59 @@ button {
 }
 
 .form-feedback {
-  min-height: 20px;
+  min-height: 22px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: #FCA5A5;
-  margin-bottom: 12px;
+  margin: 10px 0;
+}
+
+/* Resumen superior de folio y monto en columna bancaria */
+.transfer-summary-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.summary-chip {
+  background: var(--ink-950);
+  border: 1px solid var(--line-dark-strong);
+  border-left: 3px solid var(--cobalt-bright);
+  padding: 12px 14px;
+}
+
+.summary-chip:nth-child(2) {
+  border-left-color: var(--alpine-bright);
+}
+
+.summary-chip span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 6px;
+}
+
+.summary-chip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary-chip-row strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--white);
+}
+
+.summary-chip-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .bank-box {
@@ -1790,17 +1956,27 @@ button {
 
 .copy-btn {
   flex-shrink: 0;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border: 1px solid var(--line-dark-strong);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   text-transform: uppercase;
   color: var(--white);
+  transition: background var(--ease), border-color var(--ease);
 }
 
 .copy-btn:hover {
   border-color: var(--cobalt-bright);
-  background: rgba(59, 130, 246, 0.14);
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--alpine-bright);
+  background: rgba(34, 160, 107, 0.22);
+}
+
+.bank-disclaimer {
+  margin-top: 12px;
 }
 
 /* ---------- LIGHTBOX & TOAST ---------- */
@@ -1970,7 +2146,9 @@ button {
   .founders-grid,
   .caz-grid,
   .footer-grid,
-  .order-inputs {
+  .order-inputs,
+  .transfer-steps,
+  .transfer-summary-strip {
     grid-template-columns: 1fr;
   }
   .telemetry-strip,
@@ -1980,6 +2158,9 @@ button {
   .caz-header,
   .caz-body {
     padding: 16px;
+  }
+  .checkout-panel {
+    padding: 20px 16px;
   }
 }
 
@@ -2123,11 +2304,14 @@ button {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--silver);
+    border-top: 2px solid transparent;
   }
 
   .app-nav-item:hover,
-  .app-nav-item:focus-visible {
+  .app-nav-item:focus-visible,
+  .app-nav-item.active {
     color: var(--white);
+    border-top-color: var(--brand-red);
   }
 
   .app-nav-dot {
