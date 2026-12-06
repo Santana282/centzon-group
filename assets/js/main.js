@@ -1,9 +1,12 @@
 'use strict';
 
 /* ==========================================================================
-   CENTZON GROUP — ARQUITECTURA FRONTEND SEGURA (v6.1)
-   CSP-Strict | DOM-Safe | Transferencias SPEI / SWIFT
+   CENTZON GROUP — ARQUITECTURA FRONTEND SEGURA (v6.2)
+   CSP-Strict | DOM-Safe | Cotización / Precios | Transferencias SPEI / SWIFT
    ========================================================================== */
+
+// Cambia a true cuando el equipo defina los precios fijos oficiales
+const PRICES_FIXED = false;
 
 const CAZ_PRODUCTS = Object.freeze([
   // CAMISETAS
@@ -399,6 +402,18 @@ function renderFolio() {
 }
 
 function renderTransferSummary() {
+  if (!PRICES_FIXED) {
+    if (transferAmountLabel) {
+      transferAmountLabel.textContent = activeBankMode === 'internacional'
+        ? 'Monto (SWIFT USD)'
+        : 'Monto (SPEI MXN)';
+    }
+    if (transferAmountDisplay) transferAmountDisplay.textContent = 'Por confirmar';
+    if (copyAmountBtn) copyAmountBtn.classList.add('is-hidden');
+    return;
+  }
+
+  if (copyAmountBtn) copyAmountBtn.classList.remove('is-hidden');
   const { mxn, usd } = getTotals();
   if (activeBankMode === 'internacional') {
     if (transferAmountLabel) transferAmountLabel.textContent = 'Monto aprox. (SWIFT USD)';
@@ -550,11 +565,18 @@ function renderProducts() {
 
     const priceWrap = document.createElement('div');
     priceWrap.className = 'product-price';
-    const mxnStrong = document.createElement('strong');
-    mxnStrong.textContent = `$${p.mxn} MXN`;
-    const usdSpan = document.createElement('span');
-    usdSpan.textContent = `(~$${usd} USD aprox.)`;
-    priceWrap.append(mxnStrong, usdSpan);
+    const priceStrong = document.createElement('strong');
+    const priceSpan = document.createElement('span');
+
+    if (PRICES_FIXED) {
+      priceStrong.textContent = `$${p.mxn} MXN`;
+      priceSpan.textContent = `(~$${usd} USD aprox.)`;
+    } else {
+      priceStrong.textContent = 'Precio por confirmar';
+      priceSpan.textContent = '(Cotización en pedido)';
+    }
+
+    priceWrap.append(priceStrong, priceSpan);
 
     const controls = document.createElement('div');
     controls.className = 'product-controls';
@@ -623,7 +645,9 @@ function renderCart() {
     empty.className = 'cart-empty';
     empty.textContent = 'Tu pedido está vacío. Agrega al menos una prenda del catálogo superior.';
     cartList.appendChild(empty);
-    cartTotalEl.textContent = 'Total aproximado: $0 MXN (~$0 USD)';
+    cartTotalEl.textContent = PRICES_FIXED
+      ? 'Total aproximado: $0 MXN (~$0 USD)'
+      : 'Total: Por confirmar al cotizar';
     if (clearCartBtn) clearCartBtn.classList.add('is-hidden');
     renderTransferSummary();
     return;
@@ -645,7 +669,9 @@ function renderCart() {
     nameEl.textContent = product.name;
     const metaEl = document.createElement('div');
     metaEl.className = 'cart-item-meta';
-    metaEl.textContent = `Talla ${item.size} × ${item.qty} — $${subtotal.toLocaleString('es-MX')} MXN`;
+    metaEl.textContent = PRICES_FIXED
+      ? `Talla ${item.size} × ${item.qty} — $${subtotal.toLocaleString('es-MX')} MXN`
+      : `Talla ${item.size} × ${item.qty} — Cotización pendiente`;
     info.append(nameEl, metaEl);
 
     const actions = document.createElement('div');
@@ -678,7 +704,9 @@ function renderCart() {
 
   cartList.appendChild(frag);
   const { mxn, usd } = getTotals();
-  cartTotalEl.textContent = `Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`;
+  cartTotalEl.textContent = PRICES_FIXED
+    ? `Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`
+    : 'Total: Por confirmar (te enviamos cotización final antes de transferir)';
   renderTransferSummary();
 }
 
@@ -718,6 +746,10 @@ regenFolioBtn?.addEventListener('click', () => {
 });
 
 copyAmountBtn?.addEventListener('click', () => {
+  if (!PRICES_FIXED) {
+    showToast('El monto final se confirma al cotizar tu pedido.');
+    return;
+  }
   const { mxn, usd } = getTotals();
   if (mxn <= 0) {
     showToast('Agrega al menos una prenda para copiar el monto.');
@@ -752,8 +784,11 @@ function validateAndBuildOrder() {
 
   const lines = cart.map((item) => {
     const p = CAZ_PRODUCTS.find((x) => x.id === item.id);
-    const sub = p.mxn * item.qty;
-    return `- ${p.name} | Talla ${item.size} | Cant: ${item.qty} ($${sub} MXN)`;
+    if (PRICES_FIXED) {
+      const sub = p.mxn * item.qty;
+      return `- ${p.name} | Talla ${item.size} | Cant: ${item.qty} ($${sub} MXN)`;
+    }
+    return `- ${p.name} | Talla ${item.size} | Cant: ${item.qty}`;
   });
   const { mxn, usd } = getTotals();
   const methodLabel = activeBankMode === 'internacional'
@@ -761,7 +796,7 @@ function validateAndBuildOrder() {
     : `Nacional SPEI (CLABE ${BANK_DETAILS.clabe})`;
 
   const messageLines = [
-    'Hola CENTZON GROUP, solicito confirmar mi pedido de indumentaria CAZ:',
+    'Hola CENTZON GROUP, solicito cotizar y confirmar mi pedido de indumentaria CAZ:',
     '',
     `Folio / Concepto: ${currentFolio}`,
     `Nombre: ${name}`,
@@ -776,10 +811,16 @@ function validateAndBuildOrder() {
     '',
     'Prendas:',
     ...lines,
-    '',
-    `Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`,
-    `Titular bancario: ${BANK_DETAILS.holder} (${BANK_DETAILS.bank}).`
+    ''
   );
+
+  if (PRICES_FIXED) {
+    messageLines.push(`Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`);
+  } else {
+    messageLines.push('Total: Por confirmar (espero cotización final antes de realizar la transferencia).');
+  }
+
+  messageLines.push(`Titular bancario: ${BANK_DETAILS.holder} (${BANK_DETAILS.bank}).`);
 
   return messageLines.join('\n');
 }
