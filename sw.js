@@ -1,4 +1,4 @@
-const CACHE_NAME = 'centzon-group-v3';
+const CACHE_NAME = 'centzon-group-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,10 +24,45 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || fetch(event.request).catch(() => cached);
-    })
-  );
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isCode =
+    request.mode === 'navigate' ||
+    ['document', 'style', 'script', 'manifest'].includes(request.destination);
+
+  if (isCode) {
+    // Network-First: siempre entrega la versión más reciente en línea
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Cache-First solo para recursos estáticos locales (imágenes)
+  if (request.destination === 'image') {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        });
+      })
+    );
+  }
 });

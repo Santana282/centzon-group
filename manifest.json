@@ -1,17 +1,19 @@
 {
   "name": "CENTZON GROUP — Montañismo & Airsoft",
   "short_name": "CENTZON",
-  "description": "Equipo independiente de Montañismo y Airsoft en Orizaba, Veracruz, México. Catálogo oficial de indumentaria CAZ.",
+  "description": "Equipo independiente de Montañismo y Airsoft en Orizaba, Veracruz, México. Rutas, archivo de campo y catálogo CAZ.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#101010",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23101010'/%3E%3Cpolygon points='96,20 162,58 162,134 96,172 30,134 30,58' fill='none' stroke='%23D71920' stroke-width='8'/%3E%3Ctext x='96' y='112' text-anchor='middle' fill='%23F5F5F5' font-family='sans-serif' font-weight='700' font-size='56'%3ECG%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
+      "src": "./assets/img/logo/logo-oficial.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

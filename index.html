@@ -4,92 +4,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CENTZON GROUP — Montañismo &amp; Airsoft | Orizaba, Veracruz</title>
-  <meta name="description" content="Sitio oficial de CENTZON GROUP: equipo independiente de montañismo y airsoft recreativo en Orizaba, Veracruz, México. Rutas, operaciones y catálogo oficial CAZ.">
+  <meta name="description" content="Sitio oficial de CENTZON GROUP: equipo independiente de montañismo y airsoft recreativo en Orizaba, Veracruz, México. Rutas, archivo de campo y catálogo CAZ.">
   <meta name="theme-color" content="#101010">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Content Security Policy (estática compatible con GitHub Pages, sin unsafe-inline en scripts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <!-- Open Graph -->
   <meta property="og:title" content="CENTZON GROUP — Precisión. Estrategia. Unidad.">
   <meta property="og:description" content="Equipo independiente de Montañismo y Airsoft en Orizaba, Veracruz, México.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/img/logo/logo-oficial.png">
 
-  <!-- PWA Manifest & Favicon (Actualizado con el logotipo CG oficial) -->
+  <!-- PWA Manifest & Iconos -->
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23101010'/%3E%3Cpath d='M47,88 L11,67 L11,27 L47,6 L55,13 L27,29 L27,65 L55,81 Z' fill='%23F5F5F5'/%3E%3Cpath d='M53,81 L89,60 L89,32 L53,11 L47,17 L73,33 L73,43 L53,52 M53,58 L68,58 L68,53 L79,53 L79,66 L53,81 Z' fill='%23D71920'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./assets/img/logo/logo-oficial.png">
+  <link rel="apple-touch-icon" href="./assets/img/logo/logo-oficial.png">
 
-  <!-- Tipografías Oficiales -->
+  <!-- Tipografías Editoriales Distintivas -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Montserrat:wght=600;700&family=Oswald:wght=400;600;700&family=Roboto+Mono:wght=400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body id="inicio">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
   <!-- NAVEGACIÓN -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#inicio" class="brand-mark" aria-label="Inicio CENTZON GROUP">
-        <!-- SVG Personalizado del logotipo CG Oficial -->
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="38" height="38">
-          <path d="M47,88 L11,67 L11,27 L47,6 L55,13 L27,29 L27,65 L55,81 Z" fill="#F5F5F5" />
-          <path d="M53,81 L89,60 L89,32 L53,11 L47,17 L73,33 L73,43 L53,52 M53,58 L68,58 L68,53 L79,53 L79,66 L53,81 Z" fill="#D71920" />
-        </svg>
+        <img
+          src="./assets/img/logo/logo-oficial.png"
+          data-logo-fallback="./assets/img/logo/logo-oficial.jpg"
+          alt="Logotipo oficial CG de CENTZON GROUP"
+          class="brand-logo"
+        >
         <div class="brand-text">
           <span class="brand-name">CENTZON GROUP</span>
           <span class="brand-sub">Orizaba · Veracruz</span>
         </div>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#modulos"><span>00</span>Índice</a></li>
-        <li><a href="#presentacion"><span>01</span>Presentación</a></li>
-        <li><a href="#insignia"><span>03</span>Insignia</a></li>
-        <li><a href="#operaciones"><span>04</span>Rutas &amp; Airsoft</a></li>
-        <li><a href="#fundadores"><span>//</span>Fundadores</a></li>
-        <li><a href="#reclutamiento"><span>06</span>Reclutamiento</a></li>
-      </ul>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#modulos"><span>00</span>Índice</a></li>
+          <li><a href="#presentacion"><span>01</span>Presentación</a></li>
+          <li><a href="#insignia"><span>03</span>Insignia</a></li>
+          <li><a href="#operaciones"><span>04</span>Rutas &amp; Airsoft</a></li>
+          <li><a href="#fundadores"><span>//</span>Fundadores</a></li>
+          <li><a href="#reclutamiento"><span>06</span>Reclutamiento</a></li>
+        </ul>
+      </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-primary btn-sm" data-open-caz>
+        <button type="button" class="btn btn-primary btn-sm" data-open-caz>
           Indumentaria CAZ <span class="cart-badge">0</span>
         </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- REFERENCIA 1: PORTADA EDITORIAL DIVIDIDA -->
-  <main>
+  <main id="contenido-principal">
+    <!-- REFERENCIA 1: PORTADA EDITORIAL DIVIDIDA -->
     <section class="hero-editorial">
       <div class="hero-left">
         <div class="hero-meta-top">
-          <span><span class="dot"></span>DOSSIER OFICIAL // CG-ORZ-01</span>
-          <span>MONTAÑISMO &amp; AIRSOFT</span>
+          <span><span class="live-dot" aria-hidden="true"></span>DOSSIER // CG-ORZ-01</span>
+          <div class="discipline-pills">
+            <span class="pill pill-alpine">Montañismo</span>
+            <span class="pill pill-red">Airsoft</span>
+            <span class="pill pill-ochre">CAZ</span>
+          </div>
         </div>
 
         <div class="hero-core">
           <p class="hero-kicker">EQUIPO INDEPENDIENTE · NIVEL MIXTO</p>
           <h1 class="hero-title">CENTZON<span>GROUP</span></h1>
           <p class="hero-desc">
-            Colectivo independiente de <strong>montañismo, senderismo y airsoft recreativo</strong> con base en Orizaba, Veracruz. Operamos bajo disciplina deportiva, seguridad en campo y cohesión de grupo.
+            Colectivo independiente de <strong>montañismo, senderismo y airsoft recreativo</strong> en Orizaba, Veracruz. Disciplina deportiva, respeto a la montaña y estrategia en campo.
           </p>
           <div class="hero-motto">
-            <span>PRECISIÓN</span><span class="sep">·</span>
-            <span>ESTRATEGIA</span><span class="sep">·</span>
+            <span>PRECISIÓN</span><span class="sep" aria-hidden="true">·</span>
+            <span>ESTRATEGIA</span><span class="sep" aria-hidden="true">·</span>
             <span>UNIDAD</span>
           </div>
           <div class="hero-cta">
             <a href="#modulos" class="btn btn-primary">Explorar Dossier</a>
-            <a href="#ruta-01" class="btn btn-outline">Ruta 01: Peña Blanca</a>
-            <button class="btn btn-outline" data-open-caz>Catálogo CAZ</button>
+            <a href="#ruta-01" class="btn btn-alpine">Ruta 01: Peña Blanca</a>
+            <button type="button" class="btn btn-outline" data-open-caz>Catálogo CAZ</button>
           </div>
         </div>
 
         <div class="hero-footer">
-          <div>UBICACIÓN: <strong>ORIZABA, VERACRUZ, MÉXICO</strong></div>
-          <div>FUNDADORES: <strong>03 INTEGRANTES</strong></div>
+          <div><span>Sede</span><strong>Orizaba, Ver. MX</strong></div>
+          <div><span>Núcleo</span><strong>03 Fundadores</strong></div>
+          <div><span>Carácter</span><strong>Deportivo / Recreativo</strong></div>
         </div>
       </div>
 
@@ -104,81 +119,86 @@
       </div>
     </section>
 
-    <!-- REFERENCIA 2: CUADRÍCULA DE SEIS MÓDULOS FOTOGRÁFICOS (3x2) -->
-    <section class="section section-alt" id="modulos">
+    <!-- REFERENCIA 2: CUADRÍCULA EDITORIAL DE SEIS MÓDULOS (EN PAPEL CLARO) -->
+    <section class="section band-paper" id="modulos">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-num">ESTRUCTURA EDITORIAL</span>
+            <span class="section-num">ESTRUCTURA EDITORIAL · 01 — 06</span>
             <h2 class="section-title">Seis Módulos Oficiales</h2>
           </div>
-          <p class="section-lead">Navegación visual del proyecto CENTZON GROUP: identidad, expediciones de montaña, prácticas de airsoft recreativo y reclutamiento.</p>
+          <p class="section-lead">Índice visual del proyecto CENTZON GROUP: identidad gráfica, expediciones en las Altas Montañas, prácticas recreativas de airsoft y reclutamiento.</p>
         </div>
 
         <div class="modules-grid">
-          <a href="#presentacion" class="module-card">
+          <a href="#presentacion" class="module-card module-card--alpine">
             <div class="module-media">
-              <img src="./assets/img/rutas/ruta01-equipo.webp" alt="Presentación CENTZON GROUP" loading="lazy">
-              <span class="module-number-overlay">01</span>
+              <img src="./assets/img/rutas/ruta01-equipo.webp" alt="Equipo CENTZON GROUP en sendero de montaña" loading="lazy">
+              <span class="module-num-tag">01</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>01 ·</span>Presentación</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
 
-          <a href="#origen" class="module-card">
+          <a href="#origen" class="module-card module-card--ochre">
             <div class="module-media">
-              <img src="./assets/img/rutas/ruta01-bosque-01.webp" alt="Origen de CENTZON GROUP" loading="lazy">
-              <span class="module-number-overlay">02</span>
+              <img src="./assets/img/rutas/ruta01-bosque-01.webp" alt="Bosque de montaña en la ruta Peña Blanca" loading="lazy">
+              <span class="module-num-tag">02</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>02 ·</span>Origen</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
 
           <a href="#insignia" class="module-card">
-            <div class="module-media">
-              <img src="./assets/img/caz/camisas/camisa-01-original.jpg" alt="Sistema de Insignia CENTZON y CAZ" loading="lazy">
-              <span class="module-number-overlay">03</span>
+            <div class="module-media module-media--logo">
+              <img
+                src="./assets/img/logo/logo-oficial.png"
+                data-logo-fallback="./assets/img/logo/logo-oficial.jpg"
+                alt="Insignia oficial CG de CENTZON GROUP"
+                loading="lazy"
+              >
+              <span class="module-num-tag">03</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>03 ·</span>Insignia</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
 
           <a href="#operaciones" class="module-card">
             <div class="module-media">
-              <img src="./assets/img/airsoft/op-01.jpg" alt="Operaciones de Airsoft y Rutas de Montañismo" loading="lazy">
-              <span class="module-number-overlay">04</span>
+              <img src="./assets/img/airsoft/op-01.jpg" alt="Práctica recreativa de airsoft CQB" loading="lazy">
+              <span class="module-num-tag">04</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>04 ·</span>Operaciones</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
 
-          <a href="#equipamiento" class="module-card">
+          <a href="#equipamiento" class="module-card module-card--ochre">
             <div class="module-media">
-              <img src="./assets/img/airsoft/op-03.jpg" alt="Equipamiento recreativo de airsoft y montaña" loading="lazy">
-              <span class="module-number-overlay">05</span>
+              <img src="./assets/img/airsoft/op-03.jpg" alt="Equipamiento recreativo de airsoft" loading="lazy">
+              <span class="module-num-tag">05</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>05 ·</span>Equipamiento</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
 
-          <a href="#reclutamiento" class="module-card">
+          <a href="#reclutamiento" class="module-card module-card--alpine">
             <div class="module-media">
-              <img src="./assets/img/rutas/ruta01-ascenso.jpg" alt="Reclutamiento CENTZON GROUP" loading="lazy">
-              <span class="module-number-overlay">06</span>
+              <img src="./assets/img/rutas/ruta01-ascenso.jpg" alt="Ascenso en montaña de integrantes de CENTZON GROUP" loading="lazy">
+              <span class="module-num-tag">06</span>
             </div>
             <div class="module-footer">
               <h3 class="module-title"><span>06 ·</span>Reclutamiento</h3>
-              <span class="module-arrow">→</span>
+              <span class="module-arrow" aria-hidden="true">→</span>
             </div>
           </a>
         </div>
@@ -186,127 +206,177 @@
     </section>
 
     <!-- 01. PRESENTACIÓN & 02. ORIGEN -->
-    <section class="section" id="presentacion">
+    <section class="section band-dark" id="presentacion">
       <div class="container">
-        <div class="editorial-split">
+        <div class="manifesto-grid">
           <div>
             <span class="section-num">01 · PRESENTACIÓN</span>
-            <h2 class="section-title" style="margin-bottom:20px;">Montañismo y Airsoft con Disciplina</h2>
-            <p style="margin-bottom:16px;">
-              <strong>CENTZON GROUP</strong> nace en Orizaba, Veracruz, como un equipo independiente de nivel mixto dedicado a dos actividades que exigen resistencia física, lectura del terreno y trabajo coordinado: el <strong>montañismo</strong> en las Altas Montañas y el <strong>airsoft recreativo</strong>.
+            <h2 class="section-title">Montañismo y Airsoft con Disciplina</h2>
+            <p class="manifesto-copy">
+              <strong>CENTZON GROUP</strong> es un equipo independiente de nivel mixto en Orizaba, Veracruz, enfocado en dos disciplinas complementarias: el <strong>montañismo</strong> en las Altas Montañas y el <strong>airsoft recreativo</strong>.
             </p>
-            <p style="color:var(--gray-mid);">
-              Nuestra actividad es estrictamente deportiva y recreativa; promovemos el respeto a la montaña, el juego limpio con réplicas de airsoft y la integración responsable de nuevos participantes.
+            <p class="manifesto-sub">
+              No somos una entidad militar ni gubernamental: operamos como colectivo deportivo y recreativo bajo principios de seguridad, juego limpio con réplicas de 6 mm y cuidado del entorno natural.
             </p>
 
-            <div class="pillars-list">
-              <div class="pillar-item">
+            <div class="pillars-row">
+              <div class="pillar pillar--red">
                 <strong>PRECISIÓN</strong>
-                <span>Preparación técnica en cada ruta y partida.</span>
+                <p>Preparación técnica y control en cada ruta y escenario de campo.</p>
               </div>
-              <div class="pillar-item">
+              <div class="pillar pillar--alpine">
                 <strong>ESTRATEGIA</strong>
-                <span>Comunicación clara y lectura del entorno.</span>
+                <p>Lectura del terreno, comunicación efectiva y toma de decisiones.</p>
               </div>
-              <div class="pillar-item">
+              <div class="pillar pillar--ochre">
                 <strong>UNIDAD</strong>
-                <span>Nadie se adelanta ni se queda atrás.</span>
+                <p>Avance en bloque: nadie se adelanta ni se queda atrás.</p>
               </div>
             </div>
           </div>
 
-          <div class="panel-box" id="origen">
+          <aside class="origin-dossier" id="origen">
             <span class="section-num">02 · ORIGEN</span>
-            <span class="provisional-badge">Texto provisional — Pendiente de edición</span>
+            <div><span class="status-chip">Contenido provisional — Pendiente de edición</span></div>
             <h3>Historia y Fundación</h3>
             <p>
-              [ESPACIO RESERVADO PARA LA HISTORIA OFICIAL DEL EQUIPO: aquí se documentará la fecha exacta de fundación, cómo se reunieron los tres integrantes fundadores en Orizaba y los hitos clave que dieron forma a CENTZON GROUP y a la línea CAZ.]
+              [ESPACIO RESERVADO PARA LA RESEÑA HISTÓRICA OFICIAL: aquí se documentarán la fecha real de fundación, el punto de partida de los tres fundadores en Orizaba y la evolución hacia la indumentaria CAZ.]
             </p>
-            <p style="color:var(--gray-mid);font-size:0.86rem;">
-              Nota editorial: No se han agregado fechas ni acontecimientos ficticios. Edita este bloque en <code>index.html</code> cuando el equipo apruebe la reseña histórica definitiva.
+            <p class="origin-note">
+              Sin fechas ni hitos ficticios. Edita este bloque en index.html cuando el equipo defina su reseña oficial.
             </p>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- 03. INSIGNIA Y SISTEMA DE IDENTIDAD -->
-    <section class="section section-alt" id="insignia">
+    <section class="section band-graphite" id="insignia">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-num">03 · INSIGNIA &amp; IDENTIDAD</span>
-            <h2 class="section-title">Sistema Gráfico Oficial</h2>
+            <h2 class="section-title">Sistema Gráfico Oficial CG</h2>
           </div>
-          <p class="section-lead">La geometría oficial en split hexagonal de CENTZON GROUP. Diseñada con precisión para identificar al equipo en entornos deportivos y urbanos.</p>
+          <p class="section-lead">Visualiza el emblema oficial en sus contextos reales de aplicación: cabecera digital, portada vertical, parche de campo, versión monocromática e ícono móvil.</p>
         </div>
 
-        <div class="brand-tabs" style="margin-bottom:24px;">
-          <button class="tab-btn active">Logotipo e Identidad Oficial</button>
+        <div class="brand-tabs" role="tablist" aria-label="Variantes del logotipo oficial">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-brand-tab="horizontal">Horizontal</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-brand-tab="vertical">Vertical</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-brand-tab="patch">Parche / Campo</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-brand-tab="mono">Monocromática</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-brand-tab="app">Ícono App</button>
         </div>
 
-        <!-- Se ha integrado la geometría vectorizada de tu logo para una máxima nitidez digital -->
-        <div class="brand-stage" id="brandStage" style="padding:40px;background:#0d0d0d;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border:1px solid #222;">
-          <svg viewBox="0 0 100 100" width="130" height="130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema oficial de CENTZON GROUP">
-            <path d="M47,88 L11,67 L11,27 L47,6 L55,13 L27,29 L27,65 L55,81 Z" fill="#F5F5F5" />
-            <path d="M53,81 L89,60 L89,32 L53,11 L47,17 L73,33 L73,43 L53,52 M53,58 L68,58 L68,53 L79,53 L79,66 L53,81 Z" fill="#D71920" />
-          </svg>
-          <div style="text-align:center;">
-            <h3 style="font-family:'Oswald', sans-serif;font-size:2.4rem;letter-spacing:0.12em;color:#F5F5F5;margin-bottom:4px;text-transform:uppercase;">CENTZON GROUP</h3>
-            <p style="font-family:'Roboto Mono', monospace;font-size:0.85rem;color:#D71920;letter-spacing:0.2em;text-transform:uppercase;font-weight:500;">MONTAÑISMO &amp; AIRSOFT · ORIZABA, VERACRUZ</p>
+        <div class="brand-specimen">
+          <div class="brand-stage" id="brandStage">
+            <div class="specimen-logo-wrap" id="specimenWrap">
+              <img
+                id="specimenImg"
+                class="specimen-img"
+                src="./assets/img/logo/logo-oficial.png"
+                data-logo-fallback="./assets/img/logo/logo-oficial.jpg"
+                alt="Emblema oficial CG de CENTZON GROUP"
+              >
+              <div id="specimenText">
+                <div class="specimen-wordmark">CENTZON GROUP</div>
+                <div class="specimen-sub">PRECISIÓN · ESTRATEGIA · UNIDAD</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-specs-col">
+            <div>
+              <h3 id="specimenTitle">APLICACIÓN HORIZONTAL — WEB &amp; CABECERAS</h3>
+              <p id="specimenDesc">Uso estándar en encabezados digitales, documentos institucionales y portadas editoriales sobre fondo negro #101010.</p>
+            </div>
+            <div>
+              <span class="section-num">TIPOGRAFÍA OFICIAL</span>
+              <p>Barlow Condensed (Display) · Space Grotesk (Títulos) · DM Sans (Lectura) · JetBrains Mono (Telemetría).</p>
+            </div>
           </div>
         </div>
 
-        <div class="palette-strip">
-          <div class="swatch"><div class="swatch-color" style="background:#101010"></div><div class="swatch-info"><strong>NEGRO</strong><span>#101010</span></div></div>
-          <div class="swatch"><div class="swatch-color" style="background:#D71920"></div><div class="swatch-info"><strong>ROJO</strong><span>#D71920</span></div></div>
-          <div class="swatch"><div class="swatch-color" style="background:#777777"></div><div class="swatch-info"><strong>GRIS</strong><span>#777777</span></div></div>
-          <div class="swatch"><div class="swatch-color" style="background:#D9D9D9"></div><div class="swatch-info"><strong>PLATA</strong><span>#D9D9D9</span></div></div>
-          <div class="swatch"><div class="swatch-color" style="background:#F5F5F5"></div><div class="swatch-info"><strong>BLANCO</strong><span>#F5F5F5</span></div></div>
+        <div class="palette-bar" aria-label="Sistema cromático oficial y funcional">
+          <div class="swatch"><div class="swatch-chip swatch-obsidian"></div><div class="swatch-meta"><strong>NEGRO</strong><span>#101010</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-red"></div><div class="swatch-meta"><strong>ROJO CG</strong><span>#D71920</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-slate"></div><div class="swatch-meta"><strong>GRIS</strong><span>#777777</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-silver"></div><div class="swatch-meta"><strong>PLATA</strong><span>#D9D9D9</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-white"></div><div class="swatch-meta"><strong>BLANCO</strong><span>#F5F5F5</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-alpine"></div><div class="swatch-meta"><strong>ALPINO</strong><span>#16794C</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-ochre"></div><div class="swatch-meta"><strong>SEÑAL</strong><span>#D98A16</span></div></div>
+          <div class="swatch"><div class="swatch-chip swatch-cobalt"></div><div class="swatch-meta"><strong>COBALTO</strong><span>#1D5FD6</span></div></div>
         </div>
       </div>
     </section>
 
-    <!-- 04. OPERACIONES: PRIMERA RUTA DE MONTAÑISMO + GALERÍA AIRSOFT -->
-    <section class="section" id="operaciones">
+    <!-- 04. OPERACIONES: RUTA 01 PEÑA BLANCA + ARCHIVO AIRSOFT -->
+    <section class="section band-dark" id="operaciones">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-num">04 · OPERACIONES &amp; EXPEDICIONES</span>
+            <span class="section-num section-num--alpine">04 · OPERACIONES &amp; EXPEDICIONES</span>
             <h2 class="section-title">Montañismo y Campo Airsoft</h2>
           </div>
-          <p class="section-lead">Registro documentado de nuestra primera ruta oficial en Orizaba y prácticas recreativas de airsoft.</p>
+          <p class="section-lead">Documentación real de nuestra primera expedición alpina en Orizaba y prácticas recreativas de airsoft.</p>
         </div>
 
-        <!-- PRIMERA RUTA: PEÑA BLANCA -->
-        <div class="route-feature" id="ruta-01">
-          <div class="route-poster" onclick="openLightbox('./assets/img/rutas/ruta01-cartel.jpg', 'Cartel Oficial Ascenso a Peña Blanca')">
+        <!-- EXPEDICIÓN 01: PEÑA BLANCA -->
+        <article class="expedition-banner" id="ruta-01">
+          <button
+            type="button"
+            class="expedition-poster-btn"
+            data-lightbox-src="./assets/img/rutas/ruta01-cartel.jpg"
+            data-lightbox-caption="Cartel Oficial — Ascenso a Peña Blanca"
+            aria-label="Ampliar cartel oficial Ascenso a Peña Blanca"
+          >
             <img src="./assets/img/rutas/ruta01-cartel.jpg" alt="Cartel oficial Ascenso a Peña Blanca — CAZ" loading="lazy">
-          </div>
+            <span class="zoom-pill">Ampliar Cartel +</span>
+          </button>
 
-          <div>
-            <span class="section-num">EXPEDICIÓN 01 · MONTAÑISMO</span>
-            <h3 class="section-title" style="font-size:2.2rem;margin-bottom:10px;">Ascenso a Peña Blanca</h3>
-            <p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--silver);margin-bottom:18px;">
-              DOMINGO 19 DE JULIO DE 2026 · 9:30 A.M. · PARQUE DE LA COLONIA MODELO, ORIZABA, VER.
-            </p>
-            <p style="font-size:0.94rem;">
-              Ruta <strong>Colonia Modelo – San Cristóbal (Peña Blanca)</strong> de nivel <strong>Principiante</strong> (solo ida), combinando ascenso en bosque de niebla y exploración de gruta natural. <em>"La cima te espera. El equipo te hace fuerte."</em>
+          <div class="expedition-info">
+            <span class="section-num section-num--alpine">EXPEDICIÓN 01 · MONTAÑISMO</span>
+            <h3 class="section-title">Ascenso a Peña Blanca</h3>
+            <p class="expedition-date">Domingo 19 de julio de 2026 · 9:30 A.M. · Parque de la Colonia Modelo, Orizaba, Ver.</p>
+            <p>
+              Ruta <strong>Colonia Modelo – San Cristóbal (Peña Blanca)</strong>, modalidad solo ida, nivel <strong>Principiante</strong>, con ascenso en bosque de montaña y exploración de gruta natural. <em>«Respeta la montaña. Respeta al equipo.»</em>
             </p>
 
-            <div class="route-stats-grid">
-              <div class="stat-card"><span class="stat-label">Distancia</span><span class="stat-val">2.69 km</span></div>
-              <div class="stat-card"><span class="stat-label">Desnivel +</span><span class="stat-val">+426 m</span></div>
-              <div class="stat-card"><span class="stat-label">Altitud Máx.</span><span class="stat-val">1,648 m</span></div>
-              <div class="stat-card"><span class="stat-label">Altitud Inicial</span><span class="stat-val">1,220 m</span></div>
-              <div class="stat-card"><span class="stat-label">Tiempo Est.</span><span class="stat-val">3 – 4 hrs</span></div>
-              <div class="stat-card"><span class="stat-label">Dificultad</span><span class="stat-val">Principiante</span></div>
+            <div class="telemetry-strip">
+              <div class="telemetry-cell"><span>Distancia</span><strong>2.69 km</strong></div>
+              <div class="telemetry-cell"><span>Desnivel +</span><strong>+426 m</strong></div>
+              <div class="telemetry-cell"><span>Altitud Máx.</span><strong>1,648 m</strong></div>
+              <div class="telemetry-cell"><span>Altitud Inicial</span><strong>1,220 m</strong></div>
+              <div class="telemetry-cell"><span>Tiempo Est.</span><strong>3 – 4 hrs</strong></div>
+              <div class="telemetry-cell"><span>Dificultad</span><strong>Principiante</strong></div>
             </div>
 
-            <div class="route-rules-grid">
+            <!-- Perfil topográfico fiel a los datos del cartel -->
+            <div class="elevation-chart" aria-label="Perfil de elevación de 1,220 m a 1,648 m">
+              <div class="elevation-chart-head">
+                <span>Inicio: 1,220 m (4,003 ft)</span>
+                <span>Perfil de Ascenso · 2.69 km</span>
+                <span>Meta: 1,648 m (5,407 ft)</span>
+              </div>
+              <svg viewBox="0 0 600 90" width="100%" height="68" preserveAspectRatio="none" role="img" aria-label="Gráfica de perfil de elevación">
+                <defs>
+                  <linearGradient id="elevFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#22A06B" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#22A06B" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,78 L110,72 L210,64 L320,52 L420,38 L520,20 L600,8 L600,90 L0,90 Z" fill="url(#elevFill)"/>
+                <polyline points="0,78 110,72 210,64 320,52 420,38 520,20 600,8" fill="none" stroke="#22A06B" stroke-width="2.5"/>
+                <circle cx="0" cy="78" r="4" fill="#F0A92D"/>
+                <circle cx="596" cy="8" r="4" fill="#D71920"/>
+              </svg>
+            </div>
+
+            <div class="rules-two-col">
               <div>
-                <h4 style="font-family:var(--font-mono);font-size:0.75rem;color:var(--white);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Equipo Obligatorio</h4>
-                <ul class="clean-list">
+                <h4 class="sub-heading">Equipo Obligatorio</h4>
+                <ul class="clean-list clean-list--alpine">
                   <li>Pasamontañas o gorra</li>
                   <li>Camisa de manga larga</li>
                   <li>Pantalón de mezclilla</li>
@@ -315,8 +385,8 @@
                 </ul>
               </div>
               <div>
-                <h4 style="font-family:var(--font-mono);font-size:0.75rem;color:var(--white);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Reglas de la Salida</h4>
-                <ul class="clean-list">
+                <h4 class="sub-heading">Reglas de la Salida</h4>
+                <ul class="clean-list clean-list--ochre">
                   <li>No se deja basura</li>
                   <li>No se consume alcohol ni drogas</li>
                   <li>Se respeta el ritmo del grupo</li>
@@ -326,123 +396,125 @@
               </div>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- GALERÍA RUTA 01 -->
-        <h3 style="font-family:var(--font-heading);font-size:0.9rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);margin-bottom:12px;">
-          Registro Fotográfico y Video — Ruta 01: Peña Blanca
-        </h3>
-        <div class="media-gallery">
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-equipo.webp', 'Equipo en sendero Peña Blanca')">
+        <div class="gallery-label">
+          <h3>Registro Fotográfico y Video — Ruta 01: Peña Blanca</h3>
+          <span>6 Fotografías · 2 Videos</span>
+        </div>
+        <div class="editorial-gallery">
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-equipo.webp" data-lightbox-caption="Ruta 01 — Equipo en Sendero">
             <img src="./assets/img/rutas/ruta01-equipo.webp" alt="Equipo en sendero Peña Blanca" loading="lazy">
-            <span class="media-caption">Equipo en Sendero</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-ascenso.jpg', 'Ascenso por ladera boscosa')">
-            <img src="./assets/img/rutas/ruta01-ascenso.jpg" alt="Ascenso por ladera" loading="lazy">
-            <span class="media-caption">Tramo de Ascenso</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-bosque-01.webp', 'Sendero de bosque')">
+            <span class="gallery-caption">Equipo en Sendero</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-ascenso.jpg" data-lightbox-caption="Ruta 01 — Tramo de Ascenso">
+            <img src="./assets/img/rutas/ruta01-ascenso.jpg" alt="Ascenso por ladera boscosa" loading="lazy">
+            <span class="gallery-caption">Tramo de Ascenso</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-bosque-01.webp" data-lightbox-caption="Ruta 01 — Bosque de Montaña">
             <img src="./assets/img/rutas/ruta01-bosque-01.webp" alt="Bosque en ruta Peña Blanca" loading="lazy">
-            <span class="media-caption">Bosque de Montaña</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-bosque-02.webp', 'Vegetación densa en ascenso')">
+            <span class="gallery-caption">Bosque de Montaña</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-bosque-02.webp" data-lightbox-caption="Ruta 01 — Sendero San Cristóbal">
             <img src="./assets/img/rutas/ruta01-bosque-02.webp" alt="Vegetación de montaña" loading="lazy">
-            <span class="media-caption">Sendero San Cristóbal</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-cueva-01.webp', 'Formaciones de gruta')">
+            <span class="gallery-caption">Sendero San Cristóbal</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-cueva-01.webp" data-lightbox-caption="Ruta 01 — Exploración de Gruta I">
             <img src="./assets/img/rutas/ruta01-cueva-01.webp" alt="Interior de gruta con estalactitas" loading="lazy">
-            <span class="media-caption">Exploración de Gruta I</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/rutas/ruta01-cueva-02.webp', 'Estalactitas en gruta')">
+            <span class="gallery-caption">Exploración de Gruta I</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/rutas/ruta01-cueva-02.webp" data-lightbox-caption="Ruta 01 — Exploración de Gruta II">
             <img src="./assets/img/rutas/ruta01-cueva-02.webp" alt="Estalactitas en cueva" loading="lazy">
-            <span class="media-caption">Exploración de Gruta II</span>
-          </div>
+            <span class="gallery-caption">Exploración de Gruta II</span>
+          </button>
         </div>
 
         <div class="video-grid">
-          <div class="video-card">
+          <div class="video-box">
             <video controls preload="metadata" playsinline>
               <source src="./assets/video/rutas/ruta01-cueva-video01.mp4" type="video/mp4">
             </video>
-            <div class="video-meta"><span>CLIP 01 // INTERIOR DE GRUTA</span><span>00:04</span></div>
+            <div class="video-bar"><span>CLIP 01 // INTERIOR DE GRUTA</span><span>00:04</span></div>
           </div>
-          <div class="video-card">
+          <div class="video-box">
             <video controls preload="metadata" playsinline>
               <source src="./assets/video/rutas/ruta01-cueva-video02.mp4" type="video/mp4">
             </video>
-            <div class="video-meta"><span>CLIP 02 // AVANCE EN CUEVA</span><span>00:10</span></div>
+            <div class="video-bar"><span>CLIP 02 // AVANCE EN CUEVA</span><span>00:10</span></div>
           </div>
         </div>
 
         <!-- GALERÍA AIRSOFT -->
-        <h3 style="font-family:var(--font-heading);font-size:0.9rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);margin:48px 0 12px;">
-          Archivo de Campo — Airsoft Recreativo
-        </h3>
-        <div class="media-gallery">
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-01.jpg', 'Práctica CQB Airsoft 01')">
-            <img src="./assets/img/airsoft/op-01.jpg" alt="Práctica de airsoft 01" loading="lazy">
-            <span class="media-caption">CQB // Cobertura de Esquina</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-02.jpg', 'Práctica CQB Airsoft 02')">
-            <img src="./assets/img/airsoft/op-02.jpg" alt="Práctica de airsoft 02" loading="lazy">
-            <span class="media-caption">CQB // Posición Defensiva</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-03.jpg', 'Práctica CQB Airsoft 03')">
-            <img src="./assets/img/airsoft/op-03.jpg" alt="Práctica de airsoft 03" loading="lazy">
-            <span class="media-caption">Nocturna // Línea de Tiro</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-04.jpg', 'Práctica CQB Airsoft 04')">
-            <img src="./assets/img/airsoft/op-04.jpg" alt="Práctica de airsoft 04" loading="lazy">
-            <span class="media-caption">Entrenamiento // Control de Salida</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-05.jpg', 'Práctica CQB Airsoft 05')">
-            <img src="./assets/img/airsoft/op-05.jpg" alt="Práctica de airsoft 05" loading="lazy">
-            <span class="media-caption">Equipamiento // Chaleco &amp; Réplica</span>
-          </div>
-          <div class="media-item" onclick="openLightbox('./assets/img/airsoft/op-06.jpg', 'Práctica CQB Airsoft 06')">
-            <img src="./assets/img/airsoft/op-06.jpg" alt="Práctica de airsoft 06" loading="lazy">
-            <span class="media-caption">Campo // Despliegue Individual</span>
-          </div>
+        <div class="gallery-label">
+          <h3>Archivo de Campo — Airsoft Recreativo</h3>
+          <span>6 Fotografías</span>
+        </div>
+        <div class="editorial-gallery">
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-01.jpg" data-lightbox-caption="Airsoft — Cobertura de Esquina">
+            <img src="./assets/img/airsoft/op-01.jpg" alt="Práctica de airsoft cobertura de esquina" loading="lazy">
+            <span class="gallery-caption">CQB // Cobertura de Esquina</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-02.jpg" data-lightbox-caption="Airsoft — Posición Defensiva">
+            <img src="./assets/img/airsoft/op-02.jpg" alt="Práctica de airsoft posición defensiva" loading="lazy">
+            <span class="gallery-caption">CQB // Posición Defensiva</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-03.jpg" data-lightbox-caption="Airsoft Nocturno — Línea de Tiro">
+            <img src="./assets/img/airsoft/op-03.jpg" alt="Práctica nocturna de airsoft" loading="lazy">
+            <span class="gallery-caption">Nocturna // Línea de Tiro</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-04.jpg" data-lightbox-caption="Airsoft — Control de Salida">
+            <img src="./assets/img/airsoft/op-04.jpg" alt="Entrenamiento airsoft control de salida" loading="lazy">
+            <span class="gallery-caption">Entrenamiento // Salida</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-05.jpg" data-lightbox-caption="Airsoft — Chaleco y Réplica">
+            <img src="./assets/img/airsoft/op-05.jpg" alt="Equipamiento recreativo chaleco y réplica" loading="lazy">
+            <span class="gallery-caption">Equipamiento // Réplica</span>
+          </button>
+          <button type="button" class="gallery-btn" data-lightbox-src="./assets/img/airsoft/op-06.jpg" data-lightbox-caption="Airsoft — Despliegue Individual">
+            <img src="./assets/img/airsoft/op-06.jpg" alt="Despliegue individual de airsoft" loading="lazy">
+            <span class="gallery-caption">Campo // Despliegue</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 05. EQUIPAMIENTO -->
-    <section class="section section-alt" id="equipamiento">
+    <!-- 05. EQUIPAMIENTO (MATRIZ EDITORIAL) -->
+    <section class="section band-graphite" id="equipamiento">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-num">05 · EQUIPAMIENTO</span>
             <h2 class="section-title">Estándar Técnico de Campo</h2>
           </div>
-          <p class="section-lead">Terminología exclusiva de airsoft recreativo y senderismo técnico. Priorizamos protección ocular, hidratación y vestimenta funcional.</p>
+          <p class="section-lead">Terminología estricta de airsoft recreativo y senderismo técnico. Prioridad absoluta en protección ocular, hidratación e indumentaria funcional.</p>
         </div>
 
-        <div class="equip-grid">
-          <div class="equip-card">
-            <span class="equip-tag">AIRSOFT RECREATIVO</span>
+        <div class="spec-matrix">
+          <div class="spec-col">
+            <span class="pill pill-red">Airsoft Recreativo</span>
             <h3>Réplicas &amp; Accesorios</h3>
             <ul class="clean-list">
-              <li>Réplicas eléctricas (AEG) y de gas (GBB) de 6 mm</li>
+              <li>Réplicas eléctricas (AEG) y de gas (GBB) calibre 6 mm</li>
               <li>Cargadores Mid-Cap / Hi-Cap y BBs biodegradables</li>
-              <li>Ópticas reflex, linternas tácticas y correas de 2 puntos</li>
+              <li>Ópticas reflex, linternas de campo y correas de 2 puntos</li>
             </ul>
           </div>
-          <div class="equip-card">
-            <span class="equip-tag">SEGURIDAD OBLIGATORIA</span>
+          <div class="spec-col">
+            <span class="pill pill-ochre">Seguridad Obligatoria</span>
             <h3>Protección Personal</h3>
-            <ul class="clean-list">
-              <li>Goggles o lentes con certificación de impacto ANSI Z87.1</li>
+            <ul class="clean-list clean-list--ochre">
+              <li>Lentes o goggles certificados contra impacto ANSI Z87.1</li>
               <li>Máscara facial o pasamontañas protector</li>
-              <li>Guantes tácticos, chaleco porta-cargadores y botiquín IFAK</li>
+              <li>Guantes, chaleco porta-cargadores y botiquín IFAK</li>
             </ul>
           </div>
-          <div class="equip-card">
-            <span class="equip-tag">MONTAÑISMO &amp; CAZ</span>
+          <div class="spec-col">
+            <span class="pill pill-alpine">Montañismo &amp; CAZ</span>
             <h3>Indumentaria Técnica</h3>
-            <ul class="clean-list">
+            <ul class="clean-list clean-list--alpine">
               <li>Rashguards de compresión CAZ (primera capa UV / secado rápido)</li>
-              <li>Camisetas y sudaderas CAZ para campamento y uso urbano</li>
+              <li>Camisetas y sudaderas CAZ para campamento y ciudad</li>
               <li>Calzado de tracción, lámpara frontal e hidratación mínima 2 L</li>
             </ul>
           </div>
@@ -450,25 +522,24 @@
       </div>
     </section>
 
-    <!-- INTEGRANTES FUNDADORES -->
-    <section class="section" id="fundadores">
+    <!-- INTEGRANTES FUNDADORES (EN BANDA EDITORIAL CLARA) -->
+    <section class="section band-paper" id="fundadores">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-num">NÚCLEO DEL EQUIPO</span>
+            <span class="section-num">NÚCLEO FUNDADOR</span>
             <h2 class="section-title">Integrantes Fundadores</h2>
           </div>
-          <p class="section-lead">Los tres miembros fundadores con igual tratamiento visual. Cada perfil permite ocultar o mostrar sus datos de contacto de forma individual.</p>
+          <p class="section-lead">Los tres miembros fundadores con igualdad visual. Cada tarjeta incluye un control local para ocultar o mostrar datos de contacto en pantalla.</p>
         </div>
 
         <div class="founders-grid">
-          <!-- Integrante 01 -->
           <article class="founder-card">
-            <div class="founder-photo" style="overflow:hidden;cursor:zoom-in;" onclick="openLightbox('./assets/img/team/fundador-01.jpg', 'Antonio Osorio Tlaxcala — Founding Member')">
-              <img src="./assets/img/team/fundador-01.jpg" alt="Antonio Osorio Tlaxcala — Founding Member" loading="lazy" style="object-position: 65% 82%;">
-            </div>
+            <button type="button" class="founder-photo-btn" data-lightbox-src="./assets/img/team/fundador-01.jpg" data-lightbox-caption="Antonio Osorio Tlaxcala — Founding Member">
+              <img src="./assets/img/team/fundador-01.jpg" alt="Antonio Osorio Tlaxcala — Founding Member" class="founder-pos-01" loading="lazy">
+            </button>
             <div class="founder-body">
-              <div class="founder-top">
+              <div class="founder-meta">
                 <span class="founder-id">ID // 01</span>
                 <span class="founder-badge">FOUNDING MEMBER</span>
               </div>
@@ -478,18 +549,17 @@
                 <a href="mailto:tlaxcalaantonio088@gmail.com">tlaxcalaantonio088@gmail.com</a>
                 <a href="tel:+522721698361">+52 272 169 8361</a>
               </div>
-              <div class="contact-hidden-msg">Contacto oculto por preferencia de privacidad.</div>
-              <button class="privacy-toggle" data-privacy-id="01">Ocultar contacto</button>
+              <div class="contact-hidden-msg">Contacto oculto en este navegador.</div>
+              <button type="button" class="privacy-toggle" data-privacy-id="01" aria-pressed="false">Ocultar contacto</button>
             </div>
           </article>
 
-          <!-- Integrante 02 -->
           <article class="founder-card">
-            <div class="founder-photo" style="overflow:hidden;cursor:zoom-in;" onclick="openLightbox('./assets/img/team/fundador-02.jpg', 'Kevin Giovanni Vasquez Gomez — Founding Member')">
-              <img src="./assets/img/team/fundador-02.jpg" alt="Kevin Giovanni Vasquez Gomez — Founding Member" loading="lazy" style="object-position: center 78%;">
-            </div>
+            <button type="button" class="founder-photo-btn" data-lightbox-src="./assets/img/team/fundador-02.jpg" data-lightbox-caption="Kevin Giovanni Vasquez Gomez — Founding Member">
+              <img src="./assets/img/team/fundador-02.jpg" alt="Kevin Giovanni Vasquez Gomez — Founding Member" class="founder-pos-02" loading="lazy">
+            </button>
             <div class="founder-body">
-              <div class="founder-top">
+              <div class="founder-meta">
                 <span class="founder-id">ID // 02</span>
                 <span class="founder-badge">FOUNDING MEMBER</span>
               </div>
@@ -499,18 +569,17 @@
                 <a href="mailto:vasquezgomezkevingiovanni@gmail.com">vasquezgomezkevingiovanni@gmail.com</a>
                 <a href="tel:+522722422547">+52 272 242 2547</a>
               </div>
-              <div class="contact-hidden-msg">Contacto oculto por preferencia de privacidad.</div>
-              <button class="privacy-toggle" data-privacy-id="02">Ocultar contacto</button>
+              <div class="contact-hidden-msg">Contacto oculto en este navegador.</div>
+              <button type="button" class="privacy-toggle" data-privacy-id="02" aria-pressed="false">Ocultar contacto</button>
             </div>
           </article>
 
-          <!-- Integrante 03 -->
           <article class="founder-card">
-            <div class="founder-photo" style="overflow:hidden;cursor:zoom-in;" onclick="openLightbox('./assets/img/team/fundador-03.jpg', 'Kevin Santana Ramírez — Founding Member')">
-              <img src="./assets/img/team/fundador-03.jpg" alt="Kevin Santana Ramírez — Founding Member" loading="lazy" style="object-position: center 22%;">
-            </div>
+            <button type="button" class="founder-photo-btn" data-lightbox-src="./assets/img/team/fundador-03.jpg" data-lightbox-caption="Kevin Santana Ramírez — Founding Member">
+              <img src="./assets/img/team/fundador-03.jpg" alt="Kevin Santana Ramírez — Founding Member" class="founder-pos-03" loading="lazy">
+            </button>
             <div class="founder-body">
-              <div class="founder-top">
+              <div class="founder-meta">
                 <span class="founder-id">ID // 03</span>
                 <span class="founder-badge">FOUNDING MEMBER</span>
               </div>
@@ -520,8 +589,8 @@
                 <a href="mailto:kevinsantanaramirez282@gmail.com">kevinsantanaramirez282@gmail.com</a>
                 <a href="tel:+522721832762">+52 272 183 2762</a>
               </div>
-              <div class="contact-hidden-msg">Contacto oculto por preferencia de privacidad.</div>
-              <button class="privacy-toggle" data-privacy-id="03">Ocultar contacto</button>
+              <div class="contact-hidden-msg">Contacto oculto en este navegador.</div>
+              <button type="button" class="privacy-toggle" data-privacy-id="03" aria-pressed="false">Ocultar contacto</button>
             </div>
           </article>
         </div>
@@ -529,30 +598,30 @@
     </section>
 
     <!-- 06. RECLUTAMIENTO -->
-    <section class="section section-alt" id="reclutamiento">
+    <section class="section band-dark" id="reclutamiento">
       <div class="container">
-        <div class="editorial-split">
+        <div class="recruit-layout">
           <div>
             <span class="section-num">06 · RECLUTAMIENTO</span>
-            <h2 class="section-title" style="margin-bottom:18px;">Únete a CENTZON GROUP</h2>
-            <p style="margin-bottom:16px;">
-              Si radicas en Orizaba o la región de las Altas Montañas y te interesa participar en salidas de senderismo/montañismo o partidas recreativas de airsoft, ponte en contacto directo con cualquiera de los integrantes fundadores.
+            <h2 class="section-title">Únete a CENTZON GROUP</h2>
+            <p class="manifesto-sub">
+              Si radicas en Orizaba o la región de las Altas Montañas y deseas integrarte a nuestras rutas de montañismo o prácticas recreativas de airsoft, comunícate directamente con el equipo.
             </p>
-            <span class="provisional-badge">Requisitos internos en definición</span>
+            <span class="status-chip">Requisitos internos en definición</span>
             <ul class="clean-list">
-              <li>Respeto absoluto a las normas de seguridad en montaña y campo de airsoft</li>
-              <li>Compromiso con el trabajo en equipo y el cuidado del entorno natural</li>
+              <li>Cumplimiento estricto de normas de seguridad en montaña y airsoft</li>
+              <li>Respeto al ritmo del grupo y al cuidado ambiental</li>
               <li>Participación voluntaria y bajo responsabilidad de cada asistente</li>
             </ul>
           </div>
 
-          <div class="panel-box">
+          <div class="recruit-action-box">
             <h3>Contacto Directo &amp; Catálogo</h3>
-            <p>Coordina tu asistencia a la próxima ruta o solicita prendas de la colección oficial CAZ con envío nacional e internacional.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
-              <a href="mailto:tlaxcalaantonio088@gmail.com?subject=Reclutamiento%20CENTZON%20GROUP" class="btn btn-primary">Escribir por Correo</a>
-              <a href="https://wa.me/522721698361?text=Hola%20CENTZON%20GROUP%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20rutas%20y%20partidas." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Directo</a>
-              <button class="btn btn-outline" data-open-caz>Abrir Tienda CAZ</button>
+            <p>Coordina tu asistencia a la próxima salida o realiza pedidos nacionales e internacionales de la colección oficial CAZ.</p>
+            <div class="recruit-btns">
+              <a href="mailto:tlaxcalaantonio088@gmail.com?subject=Reclutamiento%20CENTZON%20GROUP" class="btn btn-white btn-sm">Correo Directo</a>
+              <a href="https://wa.me/522721698361?text=Hola%20CENTZON%20GROUP%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20rutas%20y%20partidas." target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">WhatsApp</a>
+              <button type="button" class="btn btn-white-outline btn-sm" data-open-caz>Tienda CAZ</button>
             </div>
           </div>
         </div>
@@ -560,15 +629,49 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER ESTRUCTURADO -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>CENTZON GROUP</strong> · MONTAÑISMO &amp; AIRSOFT · ORIZABA, VERACRUZ, MÉXICO</div>
-      <div>PRECISIÓN · ESTRATEGIA · UNIDAD</div>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img
+              src="./assets/img/logo/logo-oficial.png"
+              data-logo-fallback="./assets/img/logo/logo-oficial.jpg"
+              alt="Logotipo CG"
+            >
+            <span class="brand-name">CENTZON GROUP</span>
+          </div>
+          <p class="origin-note">Equipo independiente de montañismo y airsoft recreativo. Orizaba, Veracruz, México.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="#modulos">Seis Módulos</a></li>
+            <li><a href="#ruta-01">Ruta 01: Peña Blanca</a></li>
+            <li><a href="#equipamiento">Equipamiento</a></li>
+            <li><a href="#fundadores">Fundadores</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Indumentaria &amp; Contacto</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-caz>Catálogo Oficial CAZ</button></li>
+            <li><a href="mailto:tlaxcalaantonio088@gmail.com">tlaxcalaantonio088@gmail.com</a></li>
+            <li><a href="tel:+522721698361">+52 272 169 8361</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CENTZON GROUP · ORIZABA, VERACRUZ, MÉXICO</span>
+        <span>PRECISIÓN · ESTRATEGIA · UNIDAD</span>
+      </div>
     </div>
   </footer>
 
-  <!-- BOTÓN VOLVER ARRIBA -->
   <a href="#inicio" class="back-to-top" id="backToTop" aria-label="Volver al inicio">↑</a>
 
   <!-- VENTANA MODAL: INDUMENTARIA CAZ + CARRITO + TRANSFERENCIAS -->
@@ -579,101 +682,100 @@
           <h2 id="cazModalTitle">INDUMENTARIA OFICIAL CAZ</h2>
           <small>CAMISETAS · RASHGUARDS · SUDADERAS · CÁPSULA ESPECIAL · PRECIOS APROXIMADOS</small>
         </div>
-        <button class="btn btn-outline btn-sm" id="closeCazBtn">Cerrar ✕</button>
+        <button type="button" class="btn btn-outline btn-sm" id="closeCazBtn">Cerrar ✕</button>
       </div>
 
       <div class="caz-body">
         <div class="caz-toolbar">
-          <div class="brand-tabs" style="margin-bottom:0;">
-            <button class="tab-btn active" data-caz-filter="all">Todo (23)</button>
-            <button class="tab-btn" data-caz-filter="camisas">Camisetas (7)</button>
-            <button class="tab-btn" data-caz-filter="rashguards">Rashguards (7)</button>
-            <button class="tab-btn" data-caz-filter="sudaderas">Sudaderas (5)</button>
-            <button class="tab-btn" data-caz-filter="capsula">Cápsula (4)</button>
+          <div class="brand-tabs">
+            <button type="button" class="tab-btn active" data-caz-filter="all">Todo (23)</button>
+            <button type="button" class="tab-btn" data-caz-filter="camisas">Camisetas (7)</button>
+            <button type="button" class="tab-btn" data-caz-filter="rashguards">Rashguards (7)</button>
+            <button type="button" class="tab-btn" data-caz-filter="sudaderas">Sudaderas (5)</button>
+            <button type="button" class="tab-btn" data-caz-filter="capsula">Cápsula (4)</button>
           </div>
           <a href="#checkoutPanel" class="btn btn-primary btn-sm">Ir a Pago / Transferencia (<span class="cart-badge">0</span>)</a>
         </div>
 
         <div class="caz-grid" id="cazGrid"></div>
 
-        <!-- RESUMEN DE PEDIDO Y TRANSFERENCIAS NACIONALES / INTERNACIONALES -->
+        <!-- RESUMEN DE PEDIDO Y TRANSFERENCIAS -->
         <div class="checkout-panel" id="checkoutPanel">
           <span class="section-num">PEDIDOS NACIONALES E INTERNACIONALES</span>
-          <h3 style="font-family:var(--font-display);font-size:1.6rem;color:var(--white);text-transform:uppercase;">Resumen y Datos de Transferencia</h3>
+          <h3 class="section-title">Resumen y Datos de Transferencia</h3>
 
           <div class="checkout-grid">
-            <!-- Columna Pedido -->
             <div>
               <div class="cart-list" id="cartList"></div>
-              <p id="cartTotal" style="font-family:var(--font-mono);font-size:0.9rem;margin-bottom:14px;"></p>
+              <p id="cartTotal" class="sub-heading"></p>
 
               <div class="order-inputs">
-                <input type="text" class="text-input" id="buyerName" placeholder="Tu nombre completo">
-                <input type="text" class="text-input" id="buyerCity" placeholder="Ciudad y País de envío">
+                <input type="text" class="text-input" id="buyerName" placeholder="Tu nombre completo" maxlength="80" autocomplete="name">
+                <input type="text" class="text-input" id="buyerCity" placeholder="Ciudad y País de envío" maxlength="80" autocomplete="address-level2">
               </div>
+              <div class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></div>
 
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button class="btn btn-primary btn-sm" id="sendOrderWa">Confirmar Pedido por WhatsApp</button>
-                <button class="btn btn-outline btn-sm" id="sendOrderMail">Confirmar por Correo</button>
+              <div class="recruit-btns">
+                <button type="button" class="btn btn-primary btn-sm" id="sendOrderWa">Confirmar por WhatsApp</button>
+                <button type="button" class="btn btn-outline btn-sm" id="sendOrderMail">Confirmar por Correo</button>
               </div>
-              <p style="font-size:0.75rem;color:var(--gray-mid);margin-top:10px;">
-                * Los precios mostrados son aproximados y se confirman junto con el costo de envío antes de realizar tu transferencia.
+              <p class="origin-note">
+                * Los precios son aproximados y se confirman junto con el envío antes de transferir.
               </p>
             </div>
 
-            <!-- Columna Banco (Revolut Bank SPEI & SWIFT) -->
             <div>
-              <div class="brand-tabs" style="margin-bottom:10px;">
-                <button class="tab-btn active" data-bank-tab="nacional">Transferencia Nacional (SPEI)</button>
-                <button class="tab-btn" data-bank-tab="internacional">Internacional (SWIFT / BIC)</button>
+              <div class="brand-tabs">
+                <button type="button" class="tab-btn active" data-bank-tab="nacional">Nacional (SPEI)</button>
+                <button type="button" class="tab-btn" data-bank-tab="internacional">Internacional (SWIFT / BIC)</button>
               </div>
 
               <div class="bank-box" id="bankNacional">
                 <div class="bank-field">
                   <div>
-                    <label>CLABE Interbancaria (México)</label>
+                    <span>CLABE Interbancaria (México)</span>
                     <strong>170180023988228757</strong>
                   </div>
-                  <button class="copy-btn" data-copy="170180023988228757">Copiar</button>
+                  <button type="button" class="copy-btn" data-copy="170180023988228757">Copiar</button>
                 </div>
                 <div class="bank-field">
                   <div>
-                    <label>Institución Bancaria</label>
+                    <span>Institución Bancaria</span>
                     <strong>Revolut Bank, S.A., Institución de Banca Múltiple</strong>
                   </div>
                 </div>
                 <div class="bank-field">
                   <div>
-                    <label>Dirección de la Entidad</label>
+                    <span>Dirección de la Entidad</span>
                     <strong>Calle Varsovia 36, Piso 6, Oficina 603-W, 06600, Ciudad de México, Alcaldía Cuauhtémoc, Colonia Juárez, México</strong>
                   </div>
                 </div>
               </div>
 
-              <div class="bank-box" id="bankInternacional" style="display:none;">
+              <div class="bank-box is-hidden" id="bankInternacional">
                 <div class="bank-field">
                   <div>
-                    <label>Número de Cuenta / CLABE</label>
+                    <span>Número de Cuenta / CLABE</span>
                     <strong>170180023988228757</strong>
                   </div>
-                  <button class="copy-btn" data-copy="170180023988228757">Copiar</button>
+                  <button type="button" class="copy-btn" data-copy="170180023988228757">Copiar</button>
                 </div>
                 <div class="bank-field">
                   <div>
-                    <label>Código BIC / SWIFT</label>
+                    <span>Código BIC / SWIFT</span>
                     <strong>REVOMXM2</strong>
                   </div>
-                  <button class="copy-btn" data-copy="REVOMXM2">Copiar</button>
+                  <button type="button" class="copy-btn" data-copy="REVOMXM2">Copiar</button>
                 </div>
                 <div class="bank-field">
                   <div>
-                    <label>Entidad Bancaria</label>
+                    <span>Entidad Bancaria</span>
                     <strong>Revolut Bank, S.A., Institución de Banca Múltiple</strong>
                   </div>
                 </div>
                 <div class="bank-field">
                   <div>
-                    <label>Dirección Bancaria</label>
+                    <span>Dirección Bancaria</span>
                     <strong>Calle Varsovia 36, Piso 6, Oficina 603-W, 06600, Ciudad de México, Alcaldía Cuauhtémoc, Colonia Juárez, México</strong>
                   </div>
                 </div>
@@ -687,11 +789,15 @@
   </div>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Vista ampliada">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">✕</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista ampliada">✕</button>
     <img id="lightboxImg" src="" alt="">
+    <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 
-  <script src="./assets/js/main.js"></script>
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/main.js" defer></script>
 </body>
 </html>

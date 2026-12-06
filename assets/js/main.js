@@ -1,52 +1,97 @@
+'use strict';
+
 /* ==========================================================================
-   CENTZON GROUP — LÓGICA INTERACTIVA, CATÁLOGO CAZ, CARRITO Y TRANSFERENCIAS
+   CENTZON GROUP — ARQUITECTURA FRONTEND SEGURA (CSP-COMPATIBLE & DOM-SAFE)
    ========================================================================== */
 
-const CAZ_PRODUCTS = [
-  // CAMISETAS
-  { id: 'cam-01', cat: 'camisas', name: '01. CAZ ORIGINAL', palette: 'Negro + Blanco + Gris Plata', mxn: 480, img: 'assets/img/caz/camisas/camisa-01-original.jpg' },
-  { id: 'cam-02', cat: 'camisas', name: '02. MOUNTAIN DIVISION', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 480, img: 'assets/img/caz/camisas/camisa-02-mountain.jpg' },
-  { id: 'cam-03', cat: 'camisas', name: '03. TACTICAL UNIT', palette: 'Negro + Verde Militar + Arena', mxn: 480, img: 'assets/img/caz/camisas/camisa-03-tactical.jpg' },
-  { id: 'cam-05', cat: 'camisas', name: '05. DARK SKULL', palette: 'Negro + Rojo Oscuro + Blanco', mxn: 480, img: 'assets/img/caz/camisas/camisa-05-dark-skull.jpg' },
-  { id: 'cam-06', cat: 'camisas', name: '06. EXTREME OUTDOOR', palette: 'Negro + Gris Acero + Rojo', mxn: 480, img: 'assets/img/caz/camisas/camisa-06-extreme.jpg' },
-  { id: 'cam-07', cat: 'camisas', name: '07. VINTAGE EXPEDITION', palette: 'Negro Lavado + Arena + Verde Militar', mxn: 480, img: 'assets/img/caz/camisas/camisa-07-vintage.jpg' },
-  { id: 'cam-08', cat: 'camisas', name: '08. ELITE DIVISION', palette: 'Negro + Blanco + Gris Plata Metálico', mxn: 510, img: 'assets/img/caz/camisas/camisa-08-elite.jpg' },
+const CAZ_PRODUCTS = Object.freeze([
+  { id: 'cam-01', cat: 'camisas', name: '01. CAZ ORIGINAL', palette: 'Negro + Blanco + Gris Plata', mxn: 480, img: './assets/img/caz/camisas/camisa-01-original.jpg' },
+  { id: 'cam-02', cat: 'camisas', name: '02. MOUNTAIN DIVISION', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 480, img: './assets/img/caz/camisas/camisa-02-mountain.jpg' },
+  { id: 'cam-03', cat: 'camisas', name: '03. TACTICAL UNIT', palette: 'Negro + Verde Militar + Arena', mxn: 480, img: './assets/img/caz/camisas/camisa-03-tactical.jpg' },
+  { id: 'cam-05', cat: 'camisas', name: '05. DARK SKULL', palette: 'Negro + Rojo Oscuro + Blanco', mxn: 480, img: './assets/img/caz/camisas/camisa-05-dark-skull.jpg' },
+  { id: 'cam-06', cat: 'camisas', name: '06. EXTREME OUTDOOR', palette: 'Negro + Gris Acero + Rojo', mxn: 480, img: './assets/img/caz/camisas/camisa-06-extreme.jpg' },
+  { id: 'cam-07', cat: 'camisas', name: '07. VINTAGE EXPEDITION', palette: 'Negro Lavado + Arena + Verde Militar', mxn: 480, img: './assets/img/caz/camisas/camisa-07-vintage.jpg' },
+  { id: 'cam-08', cat: 'camisas', name: '08. ELITE DIVISION', palette: 'Negro + Blanco + Gris Plata Metálico', mxn: 510, img: './assets/img/caz/camisas/camisa-08-elite.jpg' },
 
-  // RASHGUARDS
-  { id: 'rash-01', cat: 'rashguards', name: '01. CAZ ORIGINAL — RASHGUARD', palette: 'Negro + Blanco + Gris Plata', mxn: 650, img: 'assets/img/caz/rashguards/rash-01-original.jpg' },
-  { id: 'rash-02', cat: 'rashguards', name: '02. TACTICAL UNIT — RASHGUARD', palette: 'Negro + Verde Militar + Arena', mxn: 650, img: 'assets/img/caz/rashguards/rash-02-tactical.jpg' },
-  { id: 'rash-03', cat: 'rashguards', name: '03. MOUNTAIN DIVISION — RASHGUARD', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 650, img: 'assets/img/caz/rashguards/rash-03-mountain.jpg' },
-  { id: 'rash-04', cat: 'rashguards', name: '04. EXTREME OUTDOOR — RASHGUARD', palette: 'Negro + Gris Acero + Rojo', mxn: 650, img: 'assets/img/caz/rashguards/rash-04-extreme.jpg' },
-  { id: 'rash-05', cat: 'rashguards', name: 'RASHGUARD DARK SKULL — BURGUNDY', palette: 'Borgoña + Negro + Blanco', mxn: 670, img: 'assets/img/caz/rashguards/rash-05-dark-burgundy.jpg' },
-  { id: 'rash-06', cat: 'rashguards', name: 'RASHGUARD WILD EXPEDITION — SAND', palette: 'Arena Coyote + Negro + Oliva', mxn: 670, img: 'assets/img/caz/rashguards/rash-06-wild-sand.jpg' },
-  { id: 'rash-07', cat: 'rashguards', name: 'RASHGUARD ALPINE GLACIER — NAVY', palette: 'Azul Marino + Azul Hielo + Blanco', mxn: 670, img: 'assets/img/caz/rashguards/rash-07-alpine-navy.jpg' },
+  { id: 'rash-01', cat: 'rashguards', name: '01. CAZ ORIGINAL — RASHGUARD', palette: 'Negro + Blanco + Gris Plata', mxn: 650, img: './assets/img/caz/rashguards/rash-01-original.jpg' },
+  { id: 'rash-02', cat: 'rashguards', name: '02. TACTICAL UNIT — RASHGUARD', palette: 'Negro + Verde Militar + Arena', mxn: 650, img: './assets/img/caz/rashguards/rash-02-tactical.jpg' },
+  { id: 'rash-03', cat: 'rashguards', name: '03. MOUNTAIN DIVISION — RASHGUARD', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 650, img: './assets/img/caz/rashguards/rash-03-mountain.jpg' },
+  { id: 'rash-04', cat: 'rashguards', name: '04. EXTREME OUTDOOR — RASHGUARD', palette: 'Negro + Gris Acero + Rojo', mxn: 650, img: './assets/img/caz/rashguards/rash-04-extreme.jpg' },
+  { id: 'rash-05', cat: 'rashguards', name: 'RASHGUARD DARK SKULL — BURGUNDY', palette: 'Borgoña + Negro + Blanco', mxn: 670, img: './assets/img/caz/rashguards/rash-05-dark-burgundy.jpg' },
+  { id: 'rash-06', cat: 'rashguards', name: 'RASHGUARD WILD EXPEDITION — SAND', palette: 'Arena Coyote + Negro + Oliva', mxn: 670, img: './assets/img/caz/rashguards/rash-06-wild-sand.jpg' },
+  { id: 'rash-07', cat: 'rashguards', name: 'RASHGUARD ALPINE GLACIER — NAVY', palette: 'Azul Marino + Azul Hielo + Blanco', mxn: 670, img: './assets/img/caz/rashguards/rash-07-alpine-navy.jpg' },
 
-  // SUDADERAS / HOODIES
-  { id: 'hoo-01', cat: 'sudaderas', name: 'HOODIE 01. CAZ ORIGINAL — BONE', palette: 'Blanco Hueso + Negro + Gris Acero', mxn: 980, img: 'assets/img/caz/sudaderas/hoodie-01-bone.jpg' },
-  { id: 'hoo-02', cat: 'sudaderas', name: 'HOODIE 02. MOUNTAIN — FOREST', palette: 'Verde Bosque + Crema + Naranja Óxido', mxn: 980, img: 'assets/img/caz/sudaderas/hoodie-02-forest.jpg' },
-  { id: 'hoo-03', cat: 'sudaderas', name: 'HOODIE 03. TACTICAL — COYOTE', palette: 'Arena Coyote + Negro + Verde Militar', mxn: 980, img: 'assets/img/caz/sudaderas/hoodie-03-coyote.jpg' },
-  { id: 'hoo-04', cat: 'sudaderas', name: 'HOODIE 04. VINTAGE — WASHED RUST', palette: 'Terracota Óxido + Negro + Crema', mxn: 980, img: 'assets/img/caz/sudaderas/hoodie-04-rust.jpg' },
-  { id: 'hoo-05', cat: 'sudaderas', name: 'HOODIE 05. ELITE — WASHED ASH', palette: 'Gris Ceniza Lavado + Negro + Carmesí', mxn: 1020, img: 'assets/img/caz/sudaderas/hoodie-05-ash.jpg' },
+  { id: 'hoo-01', cat: 'sudaderas', name: 'HOODIE 01. CAZ ORIGINAL — BONE', palette: 'Blanco Hueso + Negro + Gris Acero', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-01-bone.jpg' },
+  { id: 'hoo-02', cat: 'sudaderas', name: 'HOODIE 02. MOUNTAIN — FOREST', palette: 'Verde Bosque + Crema + Naranja Óxido', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-02-forest.jpg' },
+  { id: 'hoo-03', cat: 'sudaderas', name: 'HOODIE 03. TACTICAL — COYOTE', palette: 'Arena Coyote + Negro + Verde Militar', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-03-coyote.jpg' },
+  { id: 'hoo-04', cat: 'sudaderas', name: 'HOODIE 04. VINTAGE — WASHED RUST', palette: 'Terracota Óxido + Negro + Crema', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-04-rust.jpg' },
+  { id: 'hoo-05', cat: 'sudaderas', name: 'HOODIE 05. ELITE — WASHED ASH', palette: 'Gris Ceniza Lavado + Negro + Carmesí', mxn: 1020, img: './assets/img/caz/sudaderas/hoodie-05-ash.jpg' },
 
-  // CÁPSULA ESPECIAL
-  { id: 'cap-01', cat: 'capsula', name: 'CAPSULE 01. NIGHTFALL — HOODIE', palette: 'Morado Carbón + Blanco + Plata', mxn: 1050, img: 'assets/img/caz/capsula/capsula-01-nightfall.jpg' },
-  { id: 'cap-02', cat: 'capsula', name: 'CAPSULE 02. APEX PULSE — RASHGUARD', palette: 'Azul Cobalto + Negro + Blanco', mxn: 690, img: 'assets/img/caz/capsula/capsula-02-apex-cobalt.jpg' },
-  { id: 'cap-03', cat: 'capsula', name: 'CAPSULE 03. SHADOW RECON — CAMISA', palette: 'Tiger Stripe Camo + Hueso + Naranja', mxn: 520, img: 'assets/img/caz/capsula/capsula-03-shadow-tiger.jpg' },
-  { id: 'cap-04', cat: 'capsula', name: 'CAPSULE 04. HAZARD SUMMIT — HOODIE', palette: 'Amarillo Táctico + Negro Intenso', mxn: 1050, img: 'assets/img/caz/capsula/capsula-04-hazard-yellow.jpg' }
-];
+  { id: 'cap-01', cat: 'capsula', name: 'CAPSULE 01. NIGHTFALL — HOODIE', palette: 'Morado Carbón + Blanco + Plata', mxn: 1050, img: './assets/img/caz/capsula/capsula-01-nightfall.jpg' },
+  { id: 'cap-02', cat: 'capsula', name: 'CAPSULE 02. APEX PULSE — RASHGUARD', palette: 'Azul Cobalto + Negro + Blanco', mxn: 690, img: './assets/img/caz/capsula/capsula-02-apex-cobalt.jpg' },
+  { id: 'cap-03', cat: 'capsula', name: 'CAPSULE 03. SHADOW RECON — CAMISA', palette: 'Tiger Stripe Camo + Hueso + Naranja', mxn: 520, img: './assets/img/caz/capsula/capsula-03-shadow-tiger.jpg' },
+  { id: 'cap-04', cat: 'capsula', name: 'CAPSULE 04. HAZARD SUMMIT — HOODIE', palette: 'Amarillo Táctico + Negro Intenso', mxn: 1050, img: './assets/img/caz/capsula/capsula-04-hazard-yellow.jpg' }
+]);
 
+const VALID_SIZES = new Set(['S', 'M', 'L', 'XL', 'XXL']);
 const USD_RATE = 18.5;
-let cart = JSON.parse(localStorage.getItem('centzon_cart') || '[]');
-let activeCategory = 'all';
+const STORAGE_CART_KEY = 'centzon_cart_v5';
 
-// ---------- REGISTRO SERVICE WORKER (PWA) ----------
+// ---------- VALIDACIÓN SEGURA DE CARRITO EN LOCALSTORAGE ----------
+function loadSafeCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    const validated = [];
+    for (const entry of raw) {
+      if (!entry || typeof entry !== 'object') continue;
+      const product = CAZ_PRODUCTS.find((p) => p.id === entry.id);
+      const size = VALID_SIZES.has(entry.size) ? entry.size : 'M';
+      const qty = Number.isInteger(entry.qty) && entry.qty > 0 && entry.qty <= 20 ? entry.qty : 1;
+      if (product) {
+        validated.push({ id: product.id, size, qty });
+      }
+    }
+    return validated;
+  } catch {
+    return [];
+  }
+}
+
+let cart = loadSafeCart();
+let activeCategory = 'all';
+let lastFocusedElement = null;
+
+// ---------- SERVICE WORKER (PWA) ----------
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
-// ---------- MENÚ MÓVIL Y SCROLL ----------
+// ---------- RESPALDO AUTOMÁTICO DE LOGOTIPO (.png -> .jpg) SIN ONERROR INLINE ----------
+document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
+  img.addEventListener('error', () => {
+    if (!img.dataset.fallbackUsed) {
+      img.dataset.fallbackUsed = '1';
+      img.src = img.dataset.logoFallback;
+    }
+  });
+});
+
+// ---------- TOAST DE CONFIRMACIÓN ----------
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+// ---------- NAVEGACIÓN MÓVIL Y SCROLL ----------
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 const backToTop = document.getElementById('backToTop');
@@ -54,140 +99,201 @@ const backToTop = document.getElementById('backToTop');
 if (menuToggle && navLinks) {
   menuToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 }
 
 window.addEventListener('scroll', () => {
   if (backToTop) {
-    backToTop.classList.toggle('visible', window.scrollY > 450);
+    backToTop.classList.toggle('visible', window.scrollY > 480);
   }
-});
+}, { passive: true });
 
-// ---------- SELECTOR DE IDENTIDAD GRÁFICA (03. INSIGNIA) ----------
-const BRAND_SVGS = {
+// ---------- 03. SPECIMEN INTERACTIVO DE IDENTIDAD ----------
+const brandStage = document.getElementById('brandStage');
+const specimenWrap = document.getElementById('specimenWrap');
+const specimenImg = document.getElementById('specimenImg');
+const specimenText = document.getElementById('specimenText');
+const specimenTitle = document.getElementById('specimenTitle');
+const specimenDesc = document.getElementById('specimenDesc');
+
+const BRAND_MODES = {
   horizontal: {
-    light: false,
-    svg: `<svg viewBox="0 0 540 120" width="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Horizontal CENTZON GROUP">
-      <polygon points="60,14 102,38 102,82 60,106 18,82 18,38" fill="none" stroke="#D71920" stroke-width="5"/>
-      <polygon points="60,28 90,45 90,75 60,92 30,75 30,45" fill="none" stroke="#D9D9D9" stroke-width="1.5"/>
-      <text x="60" y="69" text-anchor="middle" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="2">CG</text>
-      <text x="128" y="64" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="46" letter-spacing="6">CENTZON GROUP</text>
-      <text x="130" y="90" fill="#777777" font-family="Roboto Mono, monospace" font-size="13" letter-spacing="4">MONTAÑISMO · AIRSOFT · ORIZABA, VER.</text>
-    </svg>`
+    title: 'APLICACIÓN HORIZONTAL — WEB & CABECERAS',
+    desc: 'Uso estándar en encabezados digitales, documentos institucionales y portadas editoriales sobre fondo negro #101010.',
+    stageClass: '',
+    vertical: false,
+    showText: true,
+    imgClass: ''
   },
   vertical: {
-    light: false,
-    svg: `<svg viewBox="0 0 260 220" width="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo Vertical CENTZON GROUP">
-      <polygon points="130,16 184,47 184,109 130,140 76,109 76,47" fill="none" stroke="#D71920" stroke-width="5"/>
-      <polyline points="98,94 118,64 130,78 144,56 162,94" fill="none" stroke="#D9D9D9" stroke-width="3"/>
-      <text x="130" y="122" text-anchor="middle" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="22" letter-spacing="4">CG</text>
-      <text x="130" y="178" text-anchor="middle" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="5">CENTZON GROUP</text>
-      <text x="130" y="202" text-anchor="middle" fill="#D71920" font-family="Roboto Mono, monospace" font-size="10" letter-spacing="3">PRECISIÓN · ESTRATEGIA · UNIDAD</text>
-    </svg>`
+    title: 'APLICACIÓN VERTICAL — PORTADAS & ETIQUETADO',
+    desc: 'Distribución centrada para carteles de rutas, cubiertas de dossier y etiquetas tejidas de indumentaria.',
+    stageClass: '',
+    vertical: true,
+    showText: true,
+    imgClass: ''
   },
-  symbol: {
-    light: false,
-    svg: `<svg viewBox="0 0 200 200" width="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Insignia y Parche Geométrico CG">
-      <polygon points="100,12 178,56 178,144 100,188 22,144 22,56" fill="#171717" stroke="#D71920" stroke-width="6"/>
-      <polygon points="100,26 165,63 165,137 100,174 35,137 35,63" fill="none" stroke="#777777" stroke-width="2"/>
-      <polyline points="54,104 82,66 100,86 122,56 146,104" fill="none" stroke="#F5F5F5" stroke-width="4"/>
-      <line x1="54" y1="116" x2="146" y2="116" stroke="#D71920" stroke-width="3"/>
-      <text x="100" y="150" text-anchor="middle" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="34" letter-spacing="5">CG</text>
-    </svg>`
+  patch: {
+    title: 'INSIGNIA DE CAMPO — PARCHE VELCRO / BORDADO',
+    desc: 'Monograma aislado diseñado para parches de PVC o bordado de alta densidad en chalecos de airsoft y mochilas de montaña.',
+    stageClass: 'is-patch',
+    vertical: true,
+    showText: false,
+    imgClass: 'is-patch'
   },
   mono: {
-    light: true,
-    svg: `<svg viewBox="0 0 540 120" width="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Versión Monocromática CENTZON GROUP">
-      <polygon points="60,14 102,38 102,82 60,106 18,82 18,38" fill="none" stroke="#101010" stroke-width="5"/>
-      <text x="60" y="69" text-anchor="middle" fill="#101010" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="2">CG</text>
-      <text x="128" y="64" fill="#101010" font-family="Oswald, sans-serif" font-weight="700" font-size="46" letter-spacing="6">CENTZON GROUP</text>
-      <text x="130" y="90" fill="#555555" font-family="Roboto Mono, monospace" font-size="13" letter-spacing="4">VERSIÓN MONOCROMÁTICA — IMPRESIÓN / SELLO</text>
-    </svg>`
+    title: 'VERSIÓN MONOCROMÁTICA — FONDOS CLAROS & SELLOS',
+    desc: 'Adaptación en alto contraste sin color para impresión a una tinta, documentación impresa y grabado láser.',
+    stageClass: 'is-light',
+    vertical: false,
+    showText: true,
+    imgClass: 'is-mono'
   },
-  dark: {
-    light: false,
-    svg: `<svg viewBox="0 0 540 120" width="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Versión Fondos Oscuros CENTZON GROUP">
-      <polygon points="60,14 102,38 102,82 60,106 18,82 18,38" fill="#D71920"/>
-      <text x="60" y="69" text-anchor="middle" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="30" letter-spacing="2">CG</text>
-      <text x="128" y="64" fill="#F5F5F5" font-family="Oswald, sans-serif" font-weight="700" font-size="46" letter-spacing="6">CENTZON GROUP</text>
-      <text x="130" y="90" fill="#D9D9D9" font-family="Roboto Mono, monospace" font-size="13" letter-spacing="4">ALTO CONTRASTE — FONDOS OSCUROS &amp; PARCHES</text>
-    </svg>`
+  app: {
+    title: 'ÍCONO DE APLICACIÓN — PWA / ANDROID / IOS',
+    desc: 'Encuadre seguro para pantalla de inicio y futura compilación en tiendas móviles manteniendo legibilidad en formato reducido.',
+    stageClass: '',
+    vertical: true,
+    showText: false,
+    imgClass: 'is-app'
   }
 };
 
-const brandStage = document.getElementById('brandStage');
-document.querySelectorAll('[data-brand-tab]').forEach(btn => {
+document.querySelectorAll('[data-brand-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-brand-tab]').forEach(b => b.classList.remove('active'));
+    const mode = BRAND_MODES[btn.dataset.brandTab];
+    if (!mode || !brandStage || !specimenWrap || !specimenImg) return;
+
+    document.querySelectorAll('[data-brand-tab]').forEach((b) => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
     btn.classList.add('active');
-    const variant = BRAND_SVGS[btn.dataset.brandTab];
-    if (brandStage && variant) {
-      brandStage.classList.toggle('light-bg', variant.light);
-      brandStage.innerHTML = variant.svg;
-    }
+    btn.setAttribute('aria-selected', 'true');
+
+    brandStage.className = `brand-stage ${mode.stageClass}`.trim();
+    specimenWrap.className = `specimen-logo-wrap ${mode.vertical ? 'is-vertical' : ''}`.trim();
+    specimenImg.className = `specimen-img ${mode.imgClass}`.trim();
+    if (specimenText) specimenText.classList.toggle('is-hidden', !mode.showText);
+    if (specimenTitle) specimenTitle.textContent = mode.title;
+    if (specimenDesc) specimenDesc.textContent = mode.desc;
   });
 });
 
 // ---------- PRIVACIDAD INDIVIDUAL DE FUNDADORES ----------
-document.querySelectorAll('[data-privacy-id]').forEach(btn => {
+document.querySelectorAll('[data-privacy-id]').forEach((btn) => {
   const id = btn.dataset.privacyId;
   const contactEl = document.getElementById(`contact-${id}`);
-  const savedHidden = localStorage.getItem(`centzon_hide_${id}`) === 'true';
+  if (!contactEl) return;
 
-  const applyState = (hidden) => {
-    if (!contactEl) return;
+  const key = `centzon_hide_founder_${id}`;
+  const apply = (hidden) => {
     contactEl.classList.toggle('is-hidden', hidden);
-    btn.textContent = hidden ? 'Mostrar contacto' : 'Ocultar contacto';
+    btn.textContent = hidden ? 'Mostrar contacto en este navegador' : 'Ocultar contacto';
+    btn.setAttribute('aria-pressed', String(hidden));
   };
-  applyState(savedHidden);
 
+  apply(localStorage.getItem(key) === 'true');
   btn.addEventListener('click', () => {
     const next = !contactEl.classList.contains('is-hidden');
-    localStorage.setItem(`centzon_hide_${id}`, String(next));
-    applyState(next);
+    localStorage.setItem(key, String(next));
+    apply(next);
   });
 });
 
-// ---------- VENTANA INDUMENTARIA CAZ & CARRITO ----------
+// ---------- LIGHTBOX ACCESIBLE ----------
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(src, caption) {
+  if (!lightbox || !lightboxImg) return;
+  lastFocusedElement = document.activeElement;
+  lightboxImg.src = src;
+  lightboxImg.alt = caption || 'Imagen ampliada CENTZON GROUP';
+  if (lightboxCaption) lightboxCaption.textContent = caption || '';
+  lightbox.classList.add('open');
+  lightboxClose?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || !lightbox.classList.contains('open')) return;
+  lightbox.classList.remove('open');
+  lightboxImg.src = '';
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-lightbox-src]');
+  if (trigger) {
+    openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption || '');
+  }
+});
+
+lightboxClose?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+// ---------- MODAL INDUMENTARIA CAZ & CARRITO DOM-SAFE ----------
 const cazModal = document.getElementById('cazModal');
+const closeCazBtn = document.getElementById('closeCazBtn');
 const cazGrid = document.getElementById('cazGrid');
 const cartList = document.getElementById('cartList');
 const cartTotalEl = document.getElementById('cartTotal');
-const cartCountBadges = document.querySelectorAll('.cart-badge');
+const cartBadges = document.querySelectorAll('.cart-badge');
+const formFeedback = document.getElementById('formFeedback');
+
+function saveCart() {
+  localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  const count = cart.reduce((acc, item) => acc + item.qty, 0);
+  cartBadges.forEach((b) => { b.textContent = String(count); });
+}
 
 function openCazModal() {
   if (!cazModal) return;
+  lastFocusedElement = document.activeElement;
   cazModal.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('body-locked');
   renderProducts();
   renderCart();
+  closeCazBtn?.focus();
 }
 
 function closeCazModal() {
-  if (!cazModal) return;
+  if (!cazModal || !cazModal.classList.contains('open')) return;
   cazModal.classList.remove('open');
-  document.body.style.overflow = '';
+  document.body.classList.remove('body-locked');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
 }
 
-document.querySelectorAll('[data-open-caz]').forEach(el => {
-  el.addEventListener('click', (e) => {
+document.querySelectorAll('[data-open-caz]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
     e.preventDefault();
     openCazModal();
   });
 });
 
-document.getElementById('closeCazBtn')?.addEventListener('click', closeCazModal);
+closeCazBtn?.addEventListener('click', closeCazModal);
 cazModal?.addEventListener('click', (e) => {
   if (e.target === cazModal) closeCazModal();
 });
 
-document.querySelectorAll('[data-caz-filter]').forEach(btn => {
+document.querySelectorAll('[data-caz-filter]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-caz-filter]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('[data-caz-filter]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     activeCategory = btn.dataset.cazFilter;
     renderProducts();
@@ -196,166 +302,280 @@ document.querySelectorAll('[data-caz-filter]').forEach(btn => {
 
 function renderProducts() {
   if (!cazGrid) return;
-  const list = activeCategory === 'all'
-    ? CAZ_PRODUCTS
-    : CAZ_PRODUCTS.filter(p => p.cat === activeCategory);
+  cazGrid.textContent = '';
 
-  cazGrid.innerHTML = list.map(p => {
+  const filtered = activeCategory === 'all'
+    ? CAZ_PRODUCTS
+    : CAZ_PRODUCTS.filter((p) => p.cat === activeCategory);
+
+  const frag = document.createDocumentFragment();
+
+  filtered.forEach((p) => {
     const usd = Math.round(p.mxn / USD_RATE);
-    return `
-      <article class="product-card">
-        <div class="product-img" onclick="openLightbox('${p.img}', '${p.name}')">
-          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'">
-          <span class="product-cat">${p.cat}</span>
-        </div>
-        <div class="product-body">
-          <h3 class="product-title">${p.name}</h3>
-          <p class="product-palette">${p.palette}</p>
-          <div class="product-price">
-            <strong>$${p.mxn} MXN</strong>
-            <span>(~$${usd} USD · Precio aprox.)</span>
-          </div>
-          <div class="product-controls">
-            <select class="size-select" id="size-${p.id}" aria-label="Talla para ${p.name}">
-              <option value="S">Talla S</option>
-              <option value="M" selected>Talla M</option>
-              <option value="L">Talla L</option>
-              <option value="XL">Talla XL</option>
-              <option value="XXL">Talla XXL</option>
-            </select>
-            <button class="btn btn-primary btn-sm" style="flex:1" onclick="addToCart('${p.id}')">Agregar</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+
+    const card = document.createElement('article');
+    card.className = 'product-card';
+
+    const imgBtn = document.createElement('button');
+    imgBtn.type = 'button';
+    imgBtn.className = 'product-img-btn';
+    imgBtn.dataset.lightboxSrc = p.img;
+    imgBtn.dataset.lightboxCaption = p.name;
+    imgBtn.setAttribute('aria-label', `Ampliar ficha de ${p.name}`);
+
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = p.name;
+    img.loading = 'lazy';
+
+    const catTag = document.createElement('span');
+    catTag.className = 'product-cat';
+    catTag.textContent = p.cat;
+
+    imgBtn.append(img, catTag);
+
+    const body = document.createElement('div');
+    body.className = 'product-body';
+
+    const title = document.createElement('h3');
+    title.className = 'product-title';
+    title.textContent = p.name;
+
+    const pal = document.createElement('p');
+    pal.className = 'product-palette';
+    pal.textContent = p.palette;
+
+    const priceWrap = document.createElement('div');
+    priceWrap.className = 'product-price';
+    const mxnStrong = document.createElement('strong');
+    mxnStrong.textContent = `$${p.mxn} MXN`;
+    const usdSpan = document.createElement('span');
+    usdSpan.textContent = `(~$${usd} USD aprox.)`;
+    priceWrap.append(mxnStrong, usdSpan);
+
+    const controls = document.createElement('div');
+    controls.className = 'product-controls';
+
+    const select = document.createElement('select');
+    select.className = 'size-select';
+    select.setAttribute('aria-label', `Talla para ${p.name}`);
+    ['S', 'M', 'L', 'XL', 'XXL'].forEach((sz) => {
+      const opt = document.createElement('option');
+      opt.value = sz;
+      opt.textContent = `Talla ${sz}`;
+      if (sz === 'M') opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn btn-primary btn-sm btn-grow';
+    addBtn.textContent = 'Agregar';
+    addBtn.addEventListener('click', () => {
+      addToCart(p.id, select.value);
+      showToast(`Agregado: ${p.name} (Talla ${select.value})`);
+    });
+
+    controls.append(select, addBtn);
+    body.append(title, pal, priceWrap, controls);
+    card.append(imgBtn, body);
+    frag.appendChild(card);
+  });
+
+  cazGrid.appendChild(frag);
 }
 
-window.addToCart = function(productId) {
-  const product = CAZ_PRODUCTS.find(p => p.id === productId);
-  const sizeEl = document.getElementById(`size-${productId}`);
-  const size = sizeEl ? sizeEl.value : 'M';
-  if (!product) return;
-
-  const existing = cart.find(i => i.id === productId && i.size === size);
+function addToCart(productId, size) {
+  if (!VALID_SIZES.has(size)) return;
+  const existing = cart.find((i) => i.id === productId && i.size === size);
   if (existing) {
-    existing.qty += 1;
+    existing.qty = Math.min(20, existing.qty + 1);
   } else {
-    cart.push({ id: product.id, name: product.name, size, mxn: product.mxn, qty: 1 });
+    cart.push({ id: productId, size, qty: 1 });
   }
   saveCart();
   renderCart();
-};
+}
 
-window.removeFromCart = function(idx) {
-  cart.splice(idx, 1);
+function updateCartQty(index, delta) {
+  const item = cart[index];
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart.splice(index, 1);
+  } else if (item.qty > 20) {
+    item.qty = 20;
+  }
   saveCart();
   renderCart();
-};
-
-function saveCart() {
-  localStorage.setItem('centzon_cart', JSON.stringify(cart));
-  const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
-  cartCountBadges.forEach(b => (b.textContent = totalItems));
 }
 
 function renderCart() {
   saveCart();
   if (!cartList || !cartTotalEl) return;
+  cartList.textContent = '';
 
   if (cart.length === 0) {
-    cartList.innerHTML = `<p style="font-size:0.85rem;color:#777;">Tu pedido está vacío. Selecciona una prenda del catálogo superior.</p>`;
-    cartTotalEl.innerHTML = `Total aproximado: <strong>$0 MXN</strong> (~$0 USD)`;
+    const empty = document.createElement('p');
+    empty.className = 'cart-empty';
+    empty.textContent = 'Tu pedido está vacío. Agrega al menos una prenda del catálogo superior.';
+    cartList.appendChild(empty);
+    cartTotalEl.textContent = 'Total aproximado: $0 MXN (~$0 USD)';
     return;
   }
 
   let totalMxn = 0;
-  cartList.innerHTML = cart.map((item, idx) => {
-    const sub = item.mxn * item.qty;
-    totalMxn += sub;
-    return `
-      <div class="cart-row">
-        <div>
-          <strong>${item.name}</strong><br>
-          <span style="color:#777;font-family:var(--font-mono);font-size:0.74rem;">Talla ${item.size} × ${item.qty} — $${sub} MXN</span>
-        </div>
-        <button onclick="removeFromCart(${idx})">Quitar</button>
-      </div>
-    `;
-  }).join('');
+  const frag = document.createDocumentFragment();
 
+  cart.forEach((item, idx) => {
+    const product = CAZ_PRODUCTS.find((p) => p.id === item.id);
+    if (!product) return;
+    const subtotal = product.mxn * item.qty;
+    totalMxn += subtotal;
+
+    const row = document.createElement('div');
+    row.className = 'cart-row';
+
+    const info = document.createElement('div');
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = product.name;
+    const metaEl = document.createElement('div');
+    metaEl.className = 'cart-item-meta';
+    metaEl.textContent = `Talla ${item.size} × ${item.qty} — $${subtotal.toLocaleString('es-MX')} MXN`;
+    info.append(nameEl, metaEl);
+
+    const actions = document.createElement('div');
+    actions.className = 'cart-qty-actions';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.type = 'button';
+    minusBtn.className = 'qty-btn';
+    minusBtn.textContent = '−';
+    minusBtn.setAttribute('aria-label', `Disminuir cantidad de ${product.name}`);
+    minusBtn.addEventListener('click', () => updateCartQty(idx, -1));
+
+    const plusBtn = document.createElement('button');
+    plusBtn.type = 'button';
+    plusBtn.className = 'qty-btn';
+    plusBtn.textContent = '+';
+    plusBtn.setAttribute('aria-label', `Aumentar cantidad de ${product.name}`);
+    plusBtn.addEventListener('click', () => updateCartQty(idx, 1));
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'remove-btn';
+    delBtn.textContent = 'Quitar';
+    delBtn.addEventListener('click', () => updateCartQty(idx, -item.qty));
+
+    actions.append(minusBtn, plusBtn, delBtn);
+    row.append(info, actions);
+    frag.appendChild(row);
+  });
+
+  cartList.appendChild(frag);
   const totalUsd = Math.round(totalMxn / USD_RATE);
-  cartTotalEl.innerHTML = `Total aproximado: <strong style="color:#F5F5F5;">$${totalMxn.toLocaleString('es-MX')} MXN</strong> (~$${totalUsd} USD)`;
+  cartTotalEl.textContent = `Total aproximado: $${totalMxn.toLocaleString('es-MX')} MXN (~$${totalUsd} USD)`;
 }
 
-// ---------- PESTAÑAS DE TRANSFERENCIA (NACIONAL / INTERNACIONAL) ----------
-document.querySelectorAll('[data-bank-tab]').forEach(btn => {
+// ---------- TRANSFERENCIAS SPEI / SWIFT & COPIADO ----------
+document.querySelectorAll('[data-bank-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-bank-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('[data-bank-tab]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     const mode = btn.dataset.bankTab;
-    document.getElementById('bankNacional').style.display = mode === 'nacional' ? 'block' : 'none';
-    document.getElementById('bankInternacional').style.display = mode === 'internacional' ? 'block' : 'none';
+    document.getElementById('bankNacional')?.classList.toggle('is-hidden', mode !== 'nacional');
+    document.getElementById('bankInternacional')?.classList.toggle('is-hidden', mode !== 'internacional');
   });
 });
 
-// Copiar datos bancarios
-document.querySelectorAll('[data-copy]').forEach(btn => {
+document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    navigator.clipboard.writeText(btn.dataset.copy).then(() => {
-      const orig = btn.textContent;
-      btn.textContent = 'Copiado ✓';
-      setTimeout(() => (btn.textContent = orig), 1800);
+    const val = btn.dataset.copy || '';
+    if (!navigator.clipboard) {
+      showToast('Copia manual requerida en este navegador.');
+      return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+      showToast(`Dato copiado: ${val}`);
+    }).catch(() => {
+      showToast('No se pudo copiar automáticamente.');
     });
   });
 });
 
-// Enviar pedido por WhatsApp o Correo
-function buildOrderMessage() {
-  const buyerName = document.getElementById('buyerName')?.value.trim() || 'Sin especificar';
-  const buyerCity = document.getElementById('buyerCity')?.value.trim() || 'Sin especificar';
-  const folio = 'CG-' + Math.floor(100000 + Math.random() * 900000);
-  const totalMxn = cart.reduce((acc, i) => acc + i.mxn * i.qty, 0);
+function generateFolio() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return `CG-${String(arr[0] % 900000 + 100000)}`;
+  }
+  return `CG-${Date.now().toString().slice(-6)}`;
+}
+
+function sanitizeInput(val, maxLen) {
+  return String(val || '').replace(/[<>]/g, '').trim().slice(0, maxLen);
+}
+
+function validateAndBuildOrder() {
+  if (formFeedback) formFeedback.textContent = '';
+
+  const name = sanitizeInput(document.getElementById('buyerName')?.value, 80);
+  const city = sanitizeInput(document.getElementById('buyerCity')?.value, 80);
+
+  if (cart.length === 0) {
+    if (formFeedback) formFeedback.textContent = 'Agrega al menos una prenda antes de confirmar tu pedido.';
+    return null;
+  }
+  if (name.length < 3 || city.length < 3) {
+    if (formFeedback) formFeedback.textContent = 'Ingresa tu nombre completo y tu ciudad/país de envío (mín. 3 caracteres).';
+    return null;
+  }
+
+  let totalMxn = 0;
+  const lines = cart.map((item) => {
+    const p = CAZ_PRODUCTS.find((x) => x.id === item.id);
+    const sub = p.mxn * item.qty;
+    totalMxn += sub;
+    return `- ${p.name} | Talla ${item.size} | Cant: ${item.qty} ($${sub} MXN)`;
+  });
   const totalUsd = Math.round(totalMxn / USD_RATE);
 
-  const itemsText = cart.length
-    ? cart.map(i => `- ${i.name} | Talla ${i.size} | Cant: ${i.qty} ($${i.mxn * i.qty} MXN)`).join('\n')
-    : '- Consulta general sobre catálogo CAZ';
-
-  return `Hola CENTZON GROUP, quiero confirmar mi pedido de indumentaria CAZ:\n\nFolio: ${folio}\nNombre: ${buyerName}\nCiudad/País: ${buyerCity}\n\nPrendas:\n${itemsText}\n\nTotal aproximado: $${totalMxn} MXN (~$${totalUsd} USD)\nAdjunto comprobante de transferencia a Revolut Bank (CLABE 170180023988228757).`;
+  return [
+    'Hola CENTZON GROUP, solicito confirmar mi pedido de indumentaria CAZ:',
+    '',
+    `Folio: ${generateFolio()}`,
+    `Nombre: ${name}`,
+    `Ciudad/País: ${city}`,
+    '',
+    'Prendas:',
+    ...lines,
+    '',
+    `Total aproximado: $${totalMxn} MXN (~$${totalUsd} USD)`,
+    'Transferencia a Revolut Bank (CLABE: 170180023988228757 / SWIFT: REVOMXM2).'
+  ].join('\n');
 }
 
 document.getElementById('sendOrderWa')?.addEventListener('click', () => {
-  const msg = encodeURIComponent(buildOrderMessage());
-  window.open(`https://wa.me/522721698361?text=${msg}`, '_blank');
+  const msg = validateAndBuildOrder();
+  if (!msg) return;
+  window.open(`https://wa.me/522721698361?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 });
 
 document.getElementById('sendOrderMail')?.addEventListener('click', () => {
-  const msg = encodeURIComponent(buildOrderMessage());
-  window.location.href = `mailto:tlaxcalaantonio088@gmail.com?subject=Pedido%20Indumentaria%20CAZ%20-%20CENTZON%20GROUP&body=${msg}`;
+  const msg = validateAndBuildOrder();
+  if (!msg) return;
+  window.location.href = `mailto:tlaxcalaantonio088@gmail.com?subject=${encodeURIComponent('Pedido Indumentaria CAZ — CENTZON GROUP')}&body=${encodeURIComponent(msg)}`;
 });
 
-// ---------- LIGHTBOX ----------
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-
-window.openLightbox = function(src, alt) {
-  if (!lightbox || !lightboxImg) return;
-  lightboxImg.src = src;
-  lightboxImg.alt = alt || 'Imagen ampliada CENTZON GROUP';
-  lightbox.classList.add('open');
-};
-
-document.getElementById('lightboxClose')?.addEventListener('click', () => lightbox.classList.remove('open'));
-lightbox?.addEventListener('click', (e) => {
-  if (e.target === lightbox) lightbox.classList.remove('open');
-});
+// Tecla Escape global
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    lightbox?.classList.remove('open');
-    closeCazModal();
+    if (lightbox?.classList.contains('open')) {
+      closeLightbox();
+    } else if (cazModal?.classList.contains('open')) {
+      closeCazModal();
+    }
   }
 });
 
-// Inicializar contadores
 saveCart();
