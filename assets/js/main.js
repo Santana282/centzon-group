@@ -5,6 +5,7 @@
    ========================================================================== */
 
 const CAZ_PRODUCTS = Object.freeze([
+  // CAMISETAS
   { id: 'cam-01', cat: 'camisas', name: '01. CAZ ORIGINAL', palette: 'Negro + Blanco + Gris Plata', mxn: 480, img: './assets/img/caz/camisas/camisa-01-original.jpg' },
   { id: 'cam-02', cat: 'camisas', name: '02. MOUNTAIN DIVISION', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 480, img: './assets/img/caz/camisas/camisa-02-mountain.jpg' },
   { id: 'cam-03', cat: 'camisas', name: '03. TACTICAL UNIT', palette: 'Negro + Verde Militar + Arena', mxn: 480, img: './assets/img/caz/camisas/camisa-03-tactical.jpg' },
@@ -13,6 +14,7 @@ const CAZ_PRODUCTS = Object.freeze([
   { id: 'cam-07', cat: 'camisas', name: '07. VINTAGE EXPEDITION', palette: 'Negro Lavado + Arena + Verde Militar', mxn: 480, img: './assets/img/caz/camisas/camisa-07-vintage.jpg' },
   { id: 'cam-08', cat: 'camisas', name: '08. ELITE DIVISION', palette: 'Negro + Blanco + Gris Plata Metálico', mxn: 510, img: './assets/img/caz/camisas/camisa-08-elite.jpg' },
 
+  // RASHGUARDS
   { id: 'rash-01', cat: 'rashguards', name: '01. CAZ ORIGINAL — RASHGUARD', palette: 'Negro + Blanco + Gris Plata', mxn: 650, img: './assets/img/caz/rashguards/rash-01-original.jpg' },
   { id: 'rash-02', cat: 'rashguards', name: '02. TACTICAL UNIT — RASHGUARD', palette: 'Negro + Verde Militar + Arena', mxn: 650, img: './assets/img/caz/rashguards/rash-02-tactical.jpg' },
   { id: 'rash-03', cat: 'rashguards', name: '03. MOUNTAIN DIVISION — RASHGUARD', palette: 'Gris Carbón + Blanco + Verde Bosque', mxn: 650, img: './assets/img/caz/rashguards/rash-03-mountain.jpg' },
@@ -21,12 +23,14 @@ const CAZ_PRODUCTS = Object.freeze([
   { id: 'rash-06', cat: 'rashguards', name: 'RASHGUARD WILD EXPEDITION — SAND', palette: 'Arena Coyote + Negro + Oliva', mxn: 670, img: './assets/img/caz/rashguards/rash-06-wild-sand.jpg' },
   { id: 'rash-07', cat: 'rashguards', name: 'RASHGUARD ALPINE GLACIER — NAVY', palette: 'Azul Marino + Azul Hielo + Blanco', mxn: 670, img: './assets/img/caz/rashguards/rash-07-alpine-navy.jpg' },
 
+  // SUDADERAS / HOODIES
   { id: 'hoo-01', cat: 'sudaderas', name: 'HOODIE 01. CAZ ORIGINAL — BONE', palette: 'Blanco Hueso + Negro + Gris Acero', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-01-bone.jpg' },
   { id: 'hoo-02', cat: 'sudaderas', name: 'HOODIE 02. MOUNTAIN — FOREST', palette: 'Verde Bosque + Crema + Naranja Óxido', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-02-forest.jpg' },
   { id: 'hoo-03', cat: 'sudaderas', name: 'HOODIE 03. TACTICAL — COYOTE', palette: 'Arena Coyote + Negro + Verde Militar', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-03-coyote.jpg' },
   { id: 'hoo-04', cat: 'sudaderas', name: 'HOODIE 04. VINTAGE — WASHED RUST', palette: 'Terracota Óxido + Negro + Crema', mxn: 980, img: './assets/img/caz/sudaderas/hoodie-04-rust.jpg' },
   { id: 'hoo-05', cat: 'sudaderas', name: 'HOODIE 05. ELITE — WASHED ASH', palette: 'Gris Ceniza Lavado + Negro + Carmesí', mxn: 1020, img: './assets/img/caz/sudaderas/hoodie-05-ash.jpg' },
 
+  // CÁPSULA ESPECIAL
   { id: 'cap-01', cat: 'capsula', name: 'CAPSULE 01. NIGHTFALL — HOODIE', palette: 'Morado Carbón + Blanco + Plata', mxn: 1050, img: './assets/img/caz/capsula/capsula-01-nightfall.jpg' },
   { id: 'cap-02', cat: 'capsula', name: 'CAPSULE 02. APEX PULSE — RASHGUARD', palette: 'Azul Cobalto + Negro + Blanco', mxn: 690, img: './assets/img/caz/capsula/capsula-02-apex-cobalt.jpg' },
   { id: 'cap-03', cat: 'capsula', name: 'CAPSULE 03. SHADOW RECON — CAMISA', palette: 'Tiger Stripe Camo + Hueso + Naranja', mxn: 520, img: './assets/img/caz/capsula/capsula-03-shadow-tiger.jpg' },
@@ -567,15 +571,87 @@ document.getElementById('sendOrderMail')?.addEventListener('click', () => {
   window.location.href = `mailto:tlaxcalaantonio088@gmail.com?subject=${encodeURIComponent('Pedido Indumentaria CAZ — CENTZON GROUP')}&body=${encodeURIComponent(msg)}`;
 });
 
-// Tecla Escape global
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (lightbox?.classList.contains('open')) {
-      closeLightbox();
-    } else if (cazModal?.classList.contains('open')) {
-      closeCazModal();
-    }
+// ---------- INSTALACIÓN PWA (ANDROID/CHROME + GUÍA IOS) & DEEP-LINK ----------
+let deferredInstallPrompt = null;
+const installModal = document.getElementById('installModal');
+const closeInstallBtn = document.getElementById('closeInstallBtn');
+const nativeInstallBtn = document.getElementById('nativeInstallBtn');
+const installStatusMsg = document.getElementById('installStatusMsg');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (nativeInstallBtn) nativeInstallBtn.classList.remove('is-hidden');
+  if (installStatusMsg) {
+    installStatusMsg.textContent = 'Tu dispositivo permite instalación directa en un toque.';
   }
 });
 
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  if (nativeInstallBtn) nativeInstallBtn.classList.add('is-hidden');
+  closeInstallModal();
+  showToast('CENTZON GROUP instalada en tu pantalla de inicio.');
+});
+
+function openInstallModal() {
+  if (!installModal) return;
+  lastFocusedElement = document.activeElement;
+  installModal.classList.add('open');
+  document.body.classList.add('body-locked');
+  closeInstallBtn?.focus();
+}
+
+function closeInstallModal() {
+  if (!installModal || !installModal.classList.contains('open')) return;
+  installModal.classList.remove('open');
+  document.body.classList.remove('body-locked');
+  if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus();
+  }
+}
+
+document.querySelectorAll('[data-open-install]').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+      }).catch(() => {});
+    } else {
+      openInstallModal();
+    }
+  });
+});
+
+nativeInstallBtn?.addEventListener('click', () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+  }).catch(() => {});
+});
+
+closeInstallBtn?.addEventListener('click', closeInstallModal);
+installModal?.addEventListener('click', (e) => {
+  if (e.target === installModal) closeInstallModal();
+});
+
+// ---------- CIERRE UNIFICADO CON TECLA ESCAPE ----------
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (lightbox?.classList.contains('open')) {
+    closeLightbox();
+  } else if (installModal?.classList.contains('open')) {
+    closeInstallModal();
+  } else if (cazModal?.classList.contains('open')) {
+    closeCazModal();
+  }
+});
+
+// Inicializar contador y soportar deep-link #tienda-caz
 saveCart();
+if (window.location.hash === '#tienda-caz') {
+  openCazModal();
+}
