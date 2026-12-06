@@ -1,7 +1,8 @@
 'use strict';
 
 /* ==========================================================================
-   CENTZON GROUP — ARQUITECTURA FRONTEND SEGURA (CSP-COMPATIBLE & DOM-SAFE)
+   CENTZON GROUP — ARQUITECTURA FRONTEND SEGURA (v6.1)
+   CSP-Strict | DOM-Safe | Transferencias SPEI / SWIFT
    ========================================================================== */
 
 const CAZ_PRODUCTS = Object.freeze([
@@ -37,11 +38,52 @@ const CAZ_PRODUCTS = Object.freeze([
   { id: 'cap-04', cat: 'capsula', name: 'CAPSULE 04. HAZARD SUMMIT — HOODIE', palette: 'Amarillo Táctico + Negro Intenso', mxn: 1050, img: './assets/img/caz/capsula/capsula-04-hazard-yellow.jpg' }
 ]);
 
+const BANK_DETAILS = Object.freeze({
+  holder: 'Kevin Santana Ramirez',
+  clabe: '170180023988228757',
+  swift: 'REVOMXM2',
+  bank: 'Revolut Bank, S.A., Institución de Banca Múltiple',
+  whatsapp: '522721698361',
+  email: 'tlaxcalaantonio088@gmail.com'
+});
+
+const DELIVERY_LABELS = Object.freeze({
+  orizaba: 'Entrega personal — Orizaba, Ver. ($0 envío)',
+  nacional: 'Envío nacional — México (paquetería por confirmar)',
+  internacional: 'Envío internacional (paquetería por confirmar)'
+});
+
 const VALID_SIZES = new Set(['S', 'M', 'L', 'XL', 'XXL']);
 const USD_RATE = 18.5;
 const STORAGE_CART_KEY = 'centzon_cart_v5';
+const STORAGE_FOLIO_KEY = 'centzon_folio_v6';
 
-// ---------- VALIDACIÓN SEGURA DE CARRITO EN LOCALSTORAGE ----------
+// ---------- UTILIDADES SEGURAS DE ALMACENAMIENTO Y FOLIO ----------
+function generateFolio() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return `CG-${String((arr[0] % 900000) + 100000)}`;
+  }
+  return `CG-${Date.now().toString().slice(-6)}`;
+}
+
+function loadOrCreateFolio() {
+  try {
+    const saved = localStorage.getItem(STORAGE_FOLIO_KEY);
+    if (saved && /^CG-\d{6}$/.test(saved)) return saved;
+  } catch {
+    // Continúa generando folio en memoria si localStorage está bloqueado
+  }
+  const fresh = generateFolio();
+  try {
+    localStorage.setItem(STORAGE_FOLIO_KEY, fresh);
+  } catch {
+    // Sin persistencia en modo privado estricto
+  }
+  return fresh;
+}
+
 function loadSafeCart() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || '[]');
@@ -63,7 +105,9 @@ function loadSafeCart() {
 }
 
 let cart = loadSafeCart();
+let currentFolio = loadOrCreateFolio();
 let activeCategory = 'all';
+let activeBankMode = 'nacional';
 let lastFocusedElement = null;
 
 // ---------- SERVICE WORKER (PWA) ----------
@@ -73,7 +117,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// ---------- RESPALDO AUTOMÁTICO DE LOGOTIPO (.png -> .jpg) SIN ONERROR INLINE ----------
+// ---------- RESPALDO AUTOMÁTICO DE LOGOTIPO (.png -> .jpg) ----------
 document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
   img.addEventListener('error', () => {
     if (!img.dataset.fallbackUsed) {
@@ -83,7 +127,7 @@ document.querySelectorAll('img[data-logo-fallback]').forEach((img) => {
   });
 });
 
-// ---------- TOAST DE CONFIRMACIÓN ----------
+// ---------- TOAST & COPIADO CON RESPALDO ----------
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
 
@@ -95,7 +139,44 @@ function showToast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
-// ---------- NAVEGACIÓN MÓVIL Y SCROLL ----------
+function copyText(text, triggerBtn, feedbackMsg) {
+  const onSuccess = () => {
+    if (triggerBtn) {
+      const original = triggerBtn.textContent;
+      triggerBtn.classList.add('is-copied');
+      if (original && original.length <= 16) triggerBtn.textContent = 'Copiado ✓';
+      setTimeout(() => {
+        triggerBtn.classList.remove('is-copied');
+        if (original && original.length <= 16) triggerBtn.textContent = original;
+      }, 1600);
+    }
+    showToast(feedbackMsg || `Copiado: ${text}`);
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+      showToast('No se pudo copiar automáticamente.');
+    });
+    return;
+  }
+
+  const temp = document.createElement('textarea');
+  temp.value = text;
+  temp.setAttribute('readonly', '');
+  temp.className = 'skip-link';
+  document.body.appendChild(temp);
+  temp.select();
+  try {
+    const ok = document.execCommand('copy');
+    if (ok) onSuccess();
+    else showToast('Copia manual requerida en este navegador.');
+  } catch {
+    showToast('Copia manual requerida en este navegador.');
+  }
+  document.body.removeChild(temp);
+}
+
+// ---------- NAVEGACIÓN MÓVIL, SCROLL Y SCROLL SPY ----------
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 const backToTop = document.getElementById('backToTop');
@@ -118,6 +199,27 @@ window.addEventListener('scroll', () => {
     backToTop.classList.toggle('visible', window.scrollY > 480);
   }
 }, { passive: true });
+
+const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .app-bottom-nav a[href^="#"]'));
+const trackedSections = ['inicio', 'modulos', 'presentacion', 'insignia', 'operaciones', 'ruta-01', 'fundadores', 'reclutamiento']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+
+if ('IntersectionObserver' in window && trackedSections.length > 0) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const activeId = entry.target.id === 'ruta-01' ? 'operaciones' : entry.target.id;
+      navAnchors.forEach((a) => {
+        const href = a.getAttribute('href');
+        const matches = href === `#${activeId}` || (activeId === 'operaciones' && href === '#ruta-01');
+        a.classList.toggle('active', matches);
+      });
+    });
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+
+  trackedSections.forEach((sec) => observer.observe(sec));
+}
 
 // ---------- 03. SPECIMEN INTERACTIVO DE IDENTIDAD ----------
 const brandStage = document.getElementById('brandStage');
@@ -204,10 +306,19 @@ document.querySelectorAll('[data-privacy-id]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(hidden));
   };
 
-  apply(localStorage.getItem(key) === 'true');
+  try {
+    apply(localStorage.getItem(key) === 'true');
+  } catch {
+    apply(false);
+  }
+
   btn.addEventListener('click', () => {
     const next = !contactEl.classList.contains('is-hidden');
-    localStorage.setItem(key, String(next));
+    try {
+      localStorage.setItem(key, String(next));
+    } catch {
+      // Ignora error en modo privado estricto
+    }
     apply(next);
   });
 });
@@ -219,7 +330,7 @@ const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
 
 function openLightbox(src, caption) {
-  if (!lightbox || !lightboxImg) return;
+  if (!lightbox || !lightboxImg || !src) return;
   lastFocusedElement = document.activeElement;
   lightboxImg.src = src;
   lightboxImg.alt = caption || 'Imagen ampliada CENTZON GROUP';
@@ -239,7 +350,7 @@ function closeLightbox() {
 
 document.addEventListener('click', (e) => {
   const trigger = e.target.closest('[data-lightbox-src]');
-  if (trigger) {
+  if (trigger && trigger.dataset.lightboxSrc) {
     openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption || '');
   }
 });
@@ -249,17 +360,72 @@ lightbox?.addEventListener('click', (e) => {
   if (e.target === lightbox) closeLightbox();
 });
 
-// ---------- MODAL INDUMENTARIA CAZ & CARRITO DOM-SAFE ----------
+// ---------- MODAL INDUMENTARIA CAZ, CARRITO Y TRANSFERENCIAS ----------
 const cazModal = document.getElementById('cazModal');
 const closeCazBtn = document.getElementById('closeCazBtn');
+const cazBody = document.getElementById('cazBody');
 const cazGrid = document.getElementById('cazGrid');
+const checkoutPanel = document.getElementById('checkoutPanel');
+const jumpToCheckoutBtn = document.getElementById('jumpToCheckoutBtn');
+const clearCartBtn = document.getElementById('clearCartBtn');
 const cartList = document.getElementById('cartList');
 const cartTotalEl = document.getElementById('cartTotal');
 const cartBadges = document.querySelectorAll('.cart-badge');
 const formFeedback = document.getElementById('formFeedback');
+const deliveryModeEl = document.getElementById('deliveryMode');
+
+const orderFolioDisplay = document.getElementById('orderFolioDisplay');
+const copyFolioBtn = document.getElementById('copyFolioBtn');
+const regenFolioBtn = document.getElementById('regenFolioBtn');
+const folioMirrors = document.querySelectorAll('[data-folio-mirror]');
+const transferAmountLabel = document.getElementById('transferAmountLabel');
+const transferAmountDisplay = document.getElementById('transferAmountDisplay');
+const copyAmountBtn = document.getElementById('copyAmountBtn');
+
+function getTotals() {
+  let mxn = 0;
+  for (const item of cart) {
+    const product = CAZ_PRODUCTS.find((p) => p.id === item.id);
+    if (product) mxn += product.mxn * item.qty;
+  }
+  return { mxn, usd: Math.round(mxn / USD_RATE) };
+}
+
+function renderFolio() {
+  if (orderFolioDisplay) orderFolioDisplay.textContent = currentFolio;
+  folioMirrors.forEach((el) => {
+    el.textContent = currentFolio;
+  });
+}
+
+function renderTransferSummary() {
+  const { mxn, usd } = getTotals();
+  if (activeBankMode === 'internacional') {
+    if (transferAmountLabel) transferAmountLabel.textContent = 'Monto aprox. (SWIFT USD)';
+    if (transferAmountDisplay) transferAmountDisplay.textContent = `~$${usd} USD`;
+  } else {
+    if (transferAmountLabel) transferAmountLabel.textContent = 'Monto aprox. (SPEI MXN)';
+    if (transferAmountDisplay) transferAmountDisplay.textContent = `$${mxn.toLocaleString('es-MX')} MXN`;
+  }
+}
+
+function switchBankTab(mode) {
+  if (mode !== 'nacional' && mode !== 'internacional') return;
+  activeBankMode = mode;
+  document.querySelectorAll('[data-bank-tab]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.bankTab === mode);
+  });
+  document.getElementById('bankNacional')?.classList.toggle('is-hidden', mode !== 'nacional');
+  document.getElementById('bankInternacional')?.classList.toggle('is-hidden', mode !== 'internacional');
+  renderTransferSummary();
+}
 
 function saveCart() {
-  localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  try {
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  } catch {
+    // Modo privado sin persistencia
+  }
   const count = cart.reduce((acc, item) => acc + item.qty, 0);
   cartBadges.forEach((b) => { b.textContent = String(count); });
 }
@@ -271,6 +437,7 @@ function openCazModal() {
   document.body.classList.add('body-locked');
   renderProducts();
   renderCart();
+  renderFolio();
   closeCazBtn?.focus();
 }
 
@@ -293,6 +460,23 @@ document.querySelectorAll('[data-open-caz]').forEach((btn) => {
 closeCazBtn?.addEventListener('click', closeCazModal);
 cazModal?.addEventListener('click', (e) => {
   if (e.target === cazModal) closeCazModal();
+});
+
+jumpToCheckoutBtn?.addEventListener('click', () => {
+  if (checkoutPanel && cazBody) {
+    checkoutPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+clearCartBtn?.addEventListener('click', () => {
+  if (cart.length === 0) {
+    showToast('El pedido ya está vacío.');
+    return;
+  }
+  cart = [];
+  saveCart();
+  renderCart();
+  showToast('Pedido vaciado.');
 });
 
 document.querySelectorAll('[data-caz-filter]').forEach((btn) => {
@@ -331,6 +515,21 @@ function renderProducts() {
     img.src = p.img;
     img.alt = p.name;
     img.loading = 'lazy';
+
+    img.addEventListener('error', () => {
+      img.classList.add('is-hidden');
+      delete imgBtn.dataset.lightboxSrc;
+      if (!imgBtn.querySelector('.product-img-fallback')) {
+        const fb = document.createElement('div');
+        fb.className = 'product-img-fallback';
+        const mark = document.createElement('strong');
+        mark.textContent = 'CAZ';
+        const label = document.createElement('span');
+        label.textContent = p.name;
+        fb.append(mark, label);
+        imgBtn.appendChild(fb);
+      }
+    });
 
     const catTag = document.createElement('span');
     catTag.className = 'product-cat';
@@ -425,17 +624,18 @@ function renderCart() {
     empty.textContent = 'Tu pedido está vacío. Agrega al menos una prenda del catálogo superior.';
     cartList.appendChild(empty);
     cartTotalEl.textContent = 'Total aproximado: $0 MXN (~$0 USD)';
+    if (clearCartBtn) clearCartBtn.classList.add('is-hidden');
+    renderTransferSummary();
     return;
   }
 
-  let totalMxn = 0;
+  if (clearCartBtn) clearCartBtn.classList.remove('is-hidden');
   const frag = document.createDocumentFragment();
 
   cart.forEach((item, idx) => {
     const product = CAZ_PRODUCTS.find((p) => p.id === item.id);
     if (!product) return;
     const subtotal = product.mxn * item.qty;
-    totalMxn += subtotal;
 
     const row = document.createElement('div');
     row.className = 'cart-row';
@@ -477,44 +677,56 @@ function renderCart() {
   });
 
   cartList.appendChild(frag);
-  const totalUsd = Math.round(totalMxn / USD_RATE);
-  cartTotalEl.textContent = `Total aproximado: $${totalMxn.toLocaleString('es-MX')} MXN (~$${totalUsd} USD)`;
+  const { mxn, usd } = getTotals();
+  cartTotalEl.textContent = `Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`;
+  renderTransferSummary();
 }
 
-// ---------- TRANSFERENCIAS SPEI / SWIFT & COPIADO ----------
+// ---------- INTERACCIONES DE TRANSFERENCIA (SPEI / SWIFT / FOLIO / MONTO) ----------
 document.querySelectorAll('[data-bank-tab]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-bank-tab]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const mode = btn.dataset.bankTab;
-    document.getElementById('bankNacional')?.classList.toggle('is-hidden', mode !== 'nacional');
-    document.getElementById('bankInternacional')?.classList.toggle('is-hidden', mode !== 'internacional');
-  });
+  btn.addEventListener('click', () => switchBankTab(btn.dataset.bankTab));
+});
+
+deliveryModeEl?.addEventListener('change', () => {
+  if (deliveryModeEl.value === 'internacional') {
+    switchBankTab('internacional');
+  } else {
+    switchBankTab('nacional');
+  }
 });
 
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const val = btn.dataset.copy || '';
-    if (!navigator.clipboard) {
-      showToast('Copia manual requerida en este navegador.');
-      return;
-    }
-    navigator.clipboard.writeText(val).then(() => {
-      showToast(`Dato copiado: ${val}`);
-    }).catch(() => {
-      showToast('No se pudo copiar automáticamente.');
-    });
+    if (val) copyText(val, btn);
   });
 });
 
-function generateFolio() {
-  if (window.crypto && window.crypto.getRandomValues) {
-    const arr = new Uint32Array(1);
-    window.crypto.getRandomValues(arr);
-    return `CG-${String(arr[0] % 900000 + 100000)}`;
+copyFolioBtn?.addEventListener('click', () => {
+  copyText(currentFolio, copyFolioBtn, `Folio copiado como concepto: ${currentFolio}`);
+});
+
+regenFolioBtn?.addEventListener('click', () => {
+  currentFolio = generateFolio();
+  try {
+    localStorage.setItem(STORAGE_FOLIO_KEY, currentFolio);
+  } catch {
+    // Sin persistencia
   }
-  return `CG-${Date.now().toString().slice(-6)}`;
-}
+  renderFolio();
+  showToast(`Nuevo folio generado: ${currentFolio}`);
+});
+
+copyAmountBtn?.addEventListener('click', () => {
+  const { mxn, usd } = getTotals();
+  if (mxn <= 0) {
+    showToast('Agrega al menos una prenda para copiar el monto.');
+    return;
+  }
+  const valueToCopy = activeBankMode === 'internacional' ? `${usd}.00` : `${mxn}.00`;
+  const currency = activeBankMode === 'internacional' ? 'USD' : 'MXN';
+  copyText(valueToCopy, copyAmountBtn, `Monto copiado: ${valueToCopy} ${currency}`);
+});
 
 function sanitizeInput(val, maxLen) {
   return String(val || '').replace(/[<>]/g, '').trim().slice(0, maxLen);
@@ -525,6 +737,9 @@ function validateAndBuildOrder() {
 
   const name = sanitizeInput(document.getElementById('buyerName')?.value, 80);
   const city = sanitizeInput(document.getElementById('buyerCity')?.value, 80);
+  const contact = sanitizeInput(document.getElementById('buyerContact')?.value, 80);
+  const deliveryKey = deliveryModeEl?.value || 'orizaba';
+  const deliveryLabel = DELIVERY_LABELS[deliveryKey] || DELIVERY_LABELS.orizaba;
 
   if (cart.length === 0) {
     if (formFeedback) formFeedback.textContent = 'Agrega al menos una prenda antes de confirmar tu pedido.';
@@ -535,40 +750,58 @@ function validateAndBuildOrder() {
     return null;
   }
 
-  let totalMxn = 0;
   const lines = cart.map((item) => {
     const p = CAZ_PRODUCTS.find((x) => x.id === item.id);
     const sub = p.mxn * item.qty;
-    totalMxn += sub;
     return `- ${p.name} | Talla ${item.size} | Cant: ${item.qty} ($${sub} MXN)`;
   });
-  const totalUsd = Math.round(totalMxn / USD_RATE);
+  const { mxn, usd } = getTotals();
+  const methodLabel = activeBankMode === 'internacional'
+    ? `Internacional SWIFT/BIC (${BANK_DETAILS.swift})`
+    : `Nacional SPEI (CLABE ${BANK_DETAILS.clabe})`;
 
-  return [
+  const messageLines = [
     'Hola CENTZON GROUP, solicito confirmar mi pedido de indumentaria CAZ:',
     '',
-    `Folio: ${generateFolio()}`,
+    `Folio / Concepto: ${currentFolio}`,
     `Nombre: ${name}`,
-    `Ciudad/País: ${city}`,
+    `Ciudad / País: ${city}`
+  ];
+
+  if (contact) messageLines.push(`Contacto: ${contact}`);
+
+  messageLines.push(
+    `Entrega: ${deliveryLabel}`,
+    `Modalidad de pago: ${methodLabel}`,
     '',
     'Prendas:',
     ...lines,
     '',
-    `Total aproximado: $${totalMxn} MXN (~$${totalUsd} USD)`,
-    'Transferencia a Revolut Bank (CLABE: 170180023988228757 / SWIFT: REVOMXM2).'
-  ].join('\n');
+    `Total aproximado: $${mxn.toLocaleString('es-MX')} MXN (~$${usd} USD)`,
+    `Titular bancario: ${BANK_DETAILS.holder} (${BANK_DETAILS.bank}).`
+  );
+
+  return messageLines.join('\n');
 }
 
 document.getElementById('sendOrderWa')?.addEventListener('click', () => {
   const msg = validateAndBuildOrder();
   if (!msg) return;
-  window.open(`https://wa.me/522721698361?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  window.open(`https://wa.me/${BANK_DETAILS.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 });
 
 document.getElementById('sendOrderMail')?.addEventListener('click', () => {
   const msg = validateAndBuildOrder();
   if (!msg) return;
-  window.location.href = `mailto:tlaxcalaantonio088@gmail.com?subject=${encodeURIComponent('Pedido Indumentaria CAZ — CENTZON GROUP')}&body=${encodeURIComponent(msg)}`;
+  const subject = `Pedido CAZ ${currentFolio} — CENTZON GROUP`;
+  window.location.href = `mailto:${BANK_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+});
+
+const copyOrderSummaryBtn = document.getElementById('copyOrderSummary');
+copyOrderSummaryBtn?.addEventListener('click', () => {
+  const msg = validateAndBuildOrder();
+  if (!msg) return;
+  copyText(msg, copyOrderSummaryBtn, `Resumen del pedido ${currentFolio} copiado.`);
 });
 
 // ---------- INSTALACIÓN PWA (ANDROID/CHROME + GUÍA IOS) & DEEP-LINK ----------
@@ -650,8 +883,10 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Inicializar contador y soportar deep-link #tienda-caz
+// Inicializar contadores, folio y soportar deep-link #tienda-caz
 saveCart();
+renderFolio();
+renderTransferSummary();
 if (window.location.hash === '#tienda-caz') {
   openCazModal();
 }
