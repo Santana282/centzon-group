@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>CENTZON GROUP — Montañismo &amp; Airsoft | Orizaba, Veracruz</title>
   <meta name="description" content="Sitio oficial de CENTZON GROUP: equipo independiente de montañismo y airsoft recreativo en Orizaba, Veracruz, México. Rutas, archivo de campo y catálogo CAZ.">
   <meta name="theme-color" content="#101010">
@@ -659,6 +661,7 @@
           <h4>Indumentaria &amp; Contacto</h4>
           <ul class="footer-links">
             <li><button type="button" data-open-caz>Catálogo Oficial CAZ</button></li>
+            <li><button type="button" data-open-install>Instalar App Móvil</button></li>
             <li><a href="mailto:tlaxcalaantonio088@gmail.com">tlaxcalaantonio088@gmail.com</a></li>
             <li><a href="tel:+522721698361">+52 272 169 8361</a></li>
           </ul>
@@ -793,6 +796,39 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista ampliada">✕</button>
     <img id="lightboxImg" src="" alt="">
     <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- BARRA INFERIOR TIPO APP (SOLO MÓVIL) -->
+  <nav class="app-bottom-nav" aria-label="Acceso rápido móvil">
+    <a href="#inicio" class="app-nav-item"><span class="app-nav-dot">CG</span><span>Inicio</span></a>
+    <a href="#modulos" class="app-nav-item"><span class="app-nav-dot">06</span><span>Módulos</span></a>
+    <a href="#ruta-01" class="app-nav-item"><span class="app-nav-dot app-nav-dot--alpine">▲</span><span>Rutas</span></a>
+    <button type="button" class="app-nav-item" data-open-caz><span class="app-nav-dot app-nav-dot--ochre">CAZ</span><span>Tienda</span></button>
+    <button type="button" class="app-nav-item" data-open-install><span class="app-nav-dot">↓</span><span>App</span></button>
+  </nav>
+
+  <!-- MODAL INSTALACIÓN DE APP -->
+  <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="install-modal-box">
+      <div class="install-modal-head">
+        <h2 id="installModalTitle">Instalar App CENTZON</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="closeInstallBtn">Cerrar ✕</button>
+      </div>
+      <p id="installStatusMsg" class="origin-note">
+        Instala CENTZON GROUP en tu teléfono para usarla en pantalla completa y consultar la ficha de ruta incluso con señal baja.
+      </p>
+      <div class="install-steps">
+        <div class="install-step install-step--alpine">
+          <strong>Android (Chrome / Edge)</strong>
+          Toca el menú superior derecho (⋮) y selecciona «Instalar aplicación» o «Agregar a la pantalla principal».
+        </div>
+        <div class="install-step">
+          <strong>iPhone / iPad (Safari)</strong>
+          Toca el botón Compartir (cuadro con flecha hacia arriba) y elige «Agregar a inicio».
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary is-hidden" id="nativeInstallBtn">Instalar ahora en este dispositivo</button>
+    </div>
   </div>
 
   <!-- TOAST -->
