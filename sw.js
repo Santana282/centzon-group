@@ -1,4 +1,4 @@
-const CACHE_NAME = 'centzon-group-v1';
+const CACHE_NAME = 'centzon-group-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
